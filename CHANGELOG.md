@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.0 — Evolution development candidate
+
+- Extend AST analysis with bounded same-file, top-level immutable alias resolution and password-hash handle hints.
+- Avoid resolving ambiguous and type-only renamed crypto imports; preserve heuristic gates and fixed algorithm labels.
+- Integrate findings into existing audit, Sentinel, CBOM, Autopilot and read-only MCP paths. Refresh the developer guide; no new cryptographic formats or dependencies.
+
 ## 0.19.0 — Runtime crypto policy development candidate
 
 - Add opt-in Node SDK wrapper with immutable deny-by-default operation policy, explicit role-bound keys and segment-aware context restrictions.

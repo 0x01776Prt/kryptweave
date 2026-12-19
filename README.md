@@ -12,7 +12,7 @@ Terminal-first cryptographic infrastructure for AI-assisted development.
 [Get Genesis](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.14.0) · [Installation](#installation) · [SDK](#cryptography-sdk) · [AI-assisted development](#for-vibe-coders-and-ai-agents) · [Security model](SECURITY.md)
 
 > [!IMPORTANT]
-> **Experimental public preview — v0.14.0.** KryptWeave has not undergone an independent cryptographic security audit. Do not use it with real credentials, financial data or sensitive production information. Use established, audited alternatives for production security requirements.
+> **Experimental development candidate — v0.20.0 (Evolution).** KryptWeave has not undergone an independent cryptographic security audit. Do not use it with real credentials, financial data or sensitive production information. Use established, audited alternatives for production security requirements.
 
 ## Why I built KryptWeave
 
@@ -54,7 +54,13 @@ KryptWeave combines a cryptographic SDK, a local source-code analyzer, a policy 
 | Local Vault | Experimental symmetric key ring, rotation and encrypted snapshots |
 | Integration Wizard | Framework hints, candidate sensitive fields and staged SDK adapters |
 | MCP | Project-scoped, read-only tools for compatible AI assistants |
-| Terminal Workspace | Interactive installation and 23 operational choices |
+| Sentinel | Git-aware full-project review and candidate SARIF reports |
+| Autopilot | Separately approved policy and integration staging |
+| Quantum Migration | Review priorities and candidate CycloneDX CBOM |
+| Persistent Vault | Explicit encrypted POSIX snapshot files and verified rotation/backup |
+| Crypto Firewall | Opt-in Node SDK runtime policy and role-bound keys |
+| Source Intelligence | Bounded constant aliases and password-hash handle hints |
+| Terminal Workspace | Interactive installation and 31 operational choices |
 | Release Infrastructure | Regression checks, npm SBOM and artifact verification |
 
 No mandatory cloud account. No external AI API. No browser-based management interface. No telemetry service. The installer may download dependencies and toolchains from configured registries.
@@ -63,20 +69,20 @@ No mandatory cloud account. No external AI API. No browser-based management inte
 
 ### Interactive setup
 
-On macOS or Linux, clone the tagged public preview and inspect the source before running it:
+On macOS or Linux, clone the current development branch and inspect the source before running it:
 
 ```sh
-git clone --branch v0.14.0 --depth 1 https://github.com/0x01776Prt/kryptweave.git
+git clone --branch main --depth 1 https://github.com/0x01776Prt/kryptweave.git
 cd kryptweave
 bash install.sh
 ```
 
-Alternatively, use the [Genesis release archive](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.14.0). Verify the archive against a trusted checksum before extraction. The published manifest provides integrity checking, not publisher authentication.
+For the earlier tagged public preview, use the [Genesis release archive](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.14.0). Verify the archive against a trusted checksum before extraction. The published manifest provides integrity checking, not publisher authentication.
 
 The installer detects the platform, checks runtime requirements, installs the selected dependencies and executes the corresponding regression checks. After successful installation, it opens the terminal workspace.
 
 ```text
-K R Y P T W E A V E  /  0.14.0
+K R Y P T W E A V E  /  0.20.0
 
 TERMINAL INSTALLER  •  EXPERIMENTAL
 
@@ -124,7 +130,7 @@ Or open a specific, trusted project directory:
 ```
 
 ```text
-K R Y P T W E A V E  /  0.14.0
+K R Y P T W E A V E  /  0.20.0
 TERMINAL WORKSPACE  •  EXPERIMENTAL
 
  01  Select project
@@ -150,6 +156,14 @@ TERMINAL WORKSPACE  •  EXPERIMENTAL
  21  Remove user-local command
  22  Application integration wizard
  23  Verify release artifact
+ 24  Sentinel / policy review
+ 25  Export SARIF report
+ 26  Cryptographic inventory
+ 27  Autopilot / staged onboarding
+ 28  Quantum migration plan
+ 29  Export candidate CBOM
+ 30  Persistent vault storage guide
+ 31  Runtime crypto policy guide
  00  Exit
 ```
 
@@ -457,6 +471,25 @@ No blind password migration, key replacement or nonce rewrite is performed.
 
 For CI packaging and reviewed local tarball installation, see [project policy and CI](docs/PROJECT.md).
 
+## Evolution: from crypto calls to reviewable decisions
+
+A cryptographic inventory is not a security strategy. Neither is adding `security.ts` and asking an AI assistant to call it a day. Evolution extends the developer workflow without silently rewriting data or inventing new cryptographic primitives.
+
+| Module | First inspection | Details |
+| --- | --- | --- |
+| Sentinel | `./kryptweave sentinel .` | [Policy review and SARIF](docs/SENTINEL.md) |
+| Autopilot | `./kryptweave autopilot .` | [Staged onboarding](docs/AUTOPILOT.md) |
+| Quantum Migration | `./kryptweave quantum .` | [Candidate CBOM and planning](docs/QUANTUM.md) |
+| Persistent Vault | Menu option 30 | [Snapshot files](docs/VAULT-STORE.md) |
+| Crypto Firewall | Menu option 31 | [Opt-in SDK policy](docs/FIREWALL.md) |
+| Source Intelligence | `./kryptweave audit . --json` | [Bounded AST hints](docs/INTELLIGENCE.md) |
+
+Run commands from the KryptWeave checkout against an explicitly selected trusted project path. Sentinel needs a reviewed policy. CBOM is candidate source evidence, not a complete deployed inventory; the firewall does not intercept arbitrary calls. Persistent Vault is not an HSM or enterprise KMS. Autopilot does not rewrite existing application code or databases. The MCP remains read-only.
+
+Evolution recognizes some earlier constant aliases and password hash handles rather than pretending all cryptography fits on one line. It is still a heuristic source analyzer, not a whole-program semantic or runtime security proof. No new cryptographic wire formats are introduced by these changes.
+
+The previous v0.19 local regression on Apple M3 recorded 134/134 Node tests, 14/14 release groups and 212,786 bounded Go fuzz executions without a detected failure. These are historical development results, not v0.20 release verification or independent certification.
+
 ## Measured, not marketed
 
 The following results were recorded during development and the Genesis release verification. They are regression evidence, not a proof of security.
@@ -563,7 +596,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report potential security vulnerabilitie
 
 ### What's still open
 
-Independent cryptographic review, broader cross-provider PQ testing, richer semantic/dataflow analysis, persistent key management, Windows installation support and registry publication are outstanding. Rust and WASM SDKs are not included in Genesis. These are potential future directions, not shipped capabilities or promises.
+Independent cryptographic review, broader cross-provider PQ testing, whole-program semantic/dataflow analysis, external KMS/HSM integration, rollback-resistant key management, Windows installation support and registry publication are outstanding. Rust and WASM SDKs are not included in Genesis. These are potential future directions, not shipped capabilities or promises.
 
 ## License
 
@@ -571,7 +604,7 @@ Independent cryptographic review, broader cross-provider PQ testing, richer sema
 
 ---
 
-**KryptWeave / Genesis**
+**KryptWeave / Evolution**
 
 Built for developers who move quickly, agents that generate relentlessly, and people who still believe that understanding what protects your data is worth the effort.
 

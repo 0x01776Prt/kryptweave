@@ -24,3 +24,5 @@ Autopilot is a staged onboarding planner. Its successful preview is not a passed
 Use `quantum_migration` or `kryptweave quantum` for a read-only review plan; a candidate CBOM is not a deployment inventory. Never infer quantum readiness or migrate keys/data automatically.
 
 Persistent vault operations are explicit SDK/CLI calls, never MCP tools. Never request or log a passphrase, auto-select a snapshot, rotate without approval, delete old snapshots, or claim rollback protection. Use synthetic data only.
+
+Source intelligence: same-file bounded AST hints are not complete semantic or taint analysis. Do not treat unresolved names or a clean report as proof of security. Alias-derived findings do not authorize new AutoFix patterns.
