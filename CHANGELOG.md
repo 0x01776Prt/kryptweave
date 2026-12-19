@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.0 — Sentinel development candidate
+
+- Full-project policy review with optional committed Git path hints (no suppression).
+- SARIF 2.1.0 export, grouped algorithm inventory, and two read-only MCP tools.
+- AES-GCM, SHA-3 and password KDF inventory rules; visible symlinks mark scans incomplete.
+- Terminal options 24–26, exclusive output, CI guidance and regression tests.
+- Existing cryptographic formats and published Genesis release remain unchanged.
+- Experimental; independent security review and actual SARIF ingestion validation remain outstanding.
+
 ## 0.14.0 — experimental public-preview candidate
 
 - Offline SHA-256 artifact manifests and optional Ed25519 signing/verification with explicitly trusted public keys.

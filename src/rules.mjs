@@ -9,5 +9,8 @@ export const rules = [
   ['KW008','info',/\bsha[-_]?256\b/i,'SHA-256 inventory','General SHA-256 hashing remains appropriate in many contexts; do not replace blindly.'],
   ['KW009','high',/\b(?:iv|nonce)\s*[:=]\s*(?:Buffer\.alloc\s*\(\s*(?:12|16)\s*\)|["'`][0-9a-f]{12,}["'`])/i,'Possible fixed nonce or IV','Confirm uniqueness per key; use the protocol-specific nonce generation mechanism.'],
   ['KW010','high',/\b(?:rejectUnauthorized\s*:\s*false|verify\s*=\s*False|NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*["']0["'])/,'Possible disabled TLS verification','Restore certificate validation; use trusted CA configuration for development.'],
-  ['KW011','info',/\b(?:ML[-_]?KEM|ML[-_]?DSA|X[-_]?Wing)\b/i,'Post-quantum inventory','Verify real implementation, parameter set, interoperability and key handling.']
+  ['KW011','info',/\b(?:ML[-_]?KEM|ML[-_]?DSA|X[-_]?Wing)\b/i,'Post-quantum inventory','Verify real implementation, parameter set, interoperability and key handling.'],
+  ['KW012','info',/\b(?:aes-(?:128|192|256)-gcm|AESGCM)\b/i,'AES-GCM inventory','Review nonce uniqueness, key management and authenticated decryption.'],
+  ['KW013','info',/\bsha3[-_](?:224|256|384|512)\b/i,'SHA-3 inventory','Review digest purpose and parameters.'],
+  ['KW014','info',/\b(?:scrypt(?:Sync)?|argon2(?:id|i|d)?)\b/i,'Password KDF inventory','Review salt, cost parameters, rate limits and migration.']
 ].map(([id,severity,pattern,title,guidance]) => ({id,severity,pattern,title,guidance}));

@@ -4,7 +4,7 @@ import {rules} from './rules.mjs';
 const ruleMap = new Map(rules.map(r=>[r.id,r]));
 const keyName = /^(?:encryption[_-]?key|private[_-]?key|secret[_-]?key|aes[_-]?key)$/i;
 const passwordName = /pass(?:word|wd)?/i;
-const inventory = [['KW003',/^(?:aes-(?:128|192|256)-ecb|des-ede3|rc4)$/i],['KW005',/^(?:md5|sha-?1)$/i],['KW006',/^(?:RSA|RS256|RSA_PKCS1\w*)$/i],['KW007',/^(?:ECDSA|ECDH|X25519|Ed25519|ES256)$/i],['KW008',/^sha[-_]?256$/i],['KW011',/^(?:ML[-_]?KEM(?:[-_](?:512|768|1024))?|ML[-_]?DSA(?:[-_](?:44|65|87))?|X[-_]?Wing)$/i]];
+const inventory = [['KW003',/^(?:aes-(?:128|192|256)-ecb|des-ede3|rc4)$/i],['KW005',/^(?:md5|sha-?1)$/i],['KW006',/^(?:RSA|RS256|RSA_PKCS1\w*)$/i],['KW007',/^(?:ECDSA|ECDH|X25519|Ed25519|ES256)$/i],['KW008',/^sha[-_]?256$/i],['KW011',/^(?:ML[-_]?KEM(?:[-_](?:512|768|1024))?|ML[-_]?DSA(?:[-_](?:44|65|87))?|X[-_]?Wing)$/i],['KW012',/^aes-(?:128|192|256)-gcm$/i],['KW013',/^sha3[-_](?:224|256|384|512)$/i],['KW014',/^(?:scrypt|argon2(?:id|i|d)?)$/i]];
 const literal = n=>n && (ts.isStringLiteral(n)||ts.isNoSubstitutionTemplateLiteral(n)) ? n.text : undefined;
 const name = n=>n && ts.isIdentifier(n) ? n.text : literal(n);
 function member(n) {
@@ -63,6 +63,7 @@ export function scanAst(content,file,limit=2000) {
     }
     if(ts.isCallExpression(n)) {
       const fn=callName(n.expression), arg=n.arguments[0];
+      if(/^(?:scrypt(?:Sync)?|argon2(?:id|i|d)?)$/i.test(fn??'')) emit('KW014',n);
       if(member(n.expression)==='random'&&name(n.expression.expression)==='Math') emit('KW004',n);
       if(fn==='sha256') {
         emit('KW008',n);

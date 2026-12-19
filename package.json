@@ -1,6 +1,6 @@
 {
   "name": "kryptweave",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Terminal-first experimental cryptography SDK, crypto policy and AI-assisted development tools",
   "private": true,
   "type": "module",
@@ -52,7 +52,8 @@
     "integration:demo": "node tools/integration-demo.mjs",
     "release:artifact": "node tools/release-artifact.mjs",
     "test:release": "node --test test/release.test.mjs",
-    "release:package": "node tools/package-check.mjs"
+    "release:package": "node tools/package-check.mjs",
+    "test:sentinel": "node --test test/sentinel.test.mjs"
   },
   "dependencies": {
     "typescript": "5.8.3"

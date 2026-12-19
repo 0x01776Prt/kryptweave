@@ -16,3 +16,5 @@ Use `init` in preview mode by default. Do not create or modify a project policy 
 - Use `integrate` as a read-only preview first. Never create the bundle without explicit user approval of its exact ID. Generated helpers are experimental staging files, not deployed code. Do not auto-install target packages, activate CI, copy real secrets, or run database migrations.
 
 - Release verification: distinguish checksum-only from authenticated signatures. Never create, request, upload or commit maintainer signing secrets. Do not publish packages or repositories without explicit approval. Do not claim security certification from passing regression tests.
+
+- Sentinel: use `sentinel` or read-only `sentinel_review` when a reviewed policy exists; use `inventory` or `crypto_inventory` for grouped algorithm-reference hints. Git path hints never suppress old findings. Review filenames before sharing SARIF or JSON. Do not infer security, deployment or quantum readiness from an inventory or gate.
