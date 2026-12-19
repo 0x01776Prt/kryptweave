@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.30.0 — SOVEREIGN development candidate (consolidated 0.25–0.30)
+
+- IMMUNE: explicit synthetic variant campaigns with baseline and claim-specific detection; operational errors never count as detection.
+- SPECTRE: opt-in native AES-GCM initialization observer, ephemeral private pair tracking, bounded same-observer repeat rejection.
+- ATLAS: source-reference graph and separate validated runtime aggregate import.
+- TWIN: bounded Git-visible source copy, trusted adapter rehearsal and before/after drift checks; no OS sandbox.
+- EVOLVE: review-only migration evidence checklist and native synthetic RSA-PSS to ML-DSA-65 signature-version rehearsal.
+- SOVEREIGN: combined policy/evidence gate, read-only review, two new read-only MCP tools, developer acceptance commands.
+- Evidence v0.24 receipts remain inspectable; cross-engine comparisons block. No new dependencies or cryptographic formats, no public release or production claim.
+
+## 0.24.0 — EVIDENCE development candidate
+
+- Capture explicit VERITAS runs in exclusive local checksum receipts with before/after bounded Git-visible source snapshots and a selected engine digest.
+- Compare compatible receipts and block verified-to-nonverified regressions; report stale source without running code. Unsigned, trusted synthetic evidence only.
+
+## 0.23.0 — VERITAS development candidate
+
+- Explicit trusted asynchronous synthetic application adapters in fresh subprocesses; bounded calls, output and time; no automatic code execution or OS sandbox.
+- File-backed lifecycle demonstration with native Node Crypto: persisted canary inspection, synthetic tenant separation, restart, rotation continuity and backup restore after removing synthetic original state.
+- Positive and deliberately defective controls, fail-closed reports; no production assurance, new crypto format, or MCP execution tool.
+
+## 0.22.0 — Contract development candidate
+
+- Normalize expected AES-GCM finalization rejection in the synthetic demo across legacy Node Crypto and OpenSSL 4.1 provider errors; unrelated errors still block.
+- Strict declarative crypto contracts, canonical digest, exclusive creation and read-only status.
+- Explicit synthetic seal/open adapter verification; native Node Crypto demo with a deliberate missing-context negative control.
+- Read-only MCP `contract_status`; no implicit application execution, key access or production claims. Existing `verify` and `protect` semantics unchanged.
+
 ## 0.21.0 — Agent Ready development candidate
 
 - Add one-command read-only `check` with explicit policy/coverage blockers and actionable next steps.

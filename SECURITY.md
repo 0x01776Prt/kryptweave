@@ -89,3 +89,20 @@ in public issues.
 ## v0.20 bounded source intelligence
 
 Same-file syntax-only hints resolve earlier unique top-level const aliases, selected TypeScript wrappers and candidate hash handles. Ambiguous names, nested scopes and dynamic expressions are not propagated. No semantic binding, complete dataflow, mutation/alias analysis, module resolution or runtime proof. A const object or buffer can still be mutated; handle and nonce hints can be wrong. Ambiguous renamed imports may be missed. Existing generic method-name heuristics remain. No source values are included in findings; relative paths can be sensitive. No new automatic fixes, enforcement boundary or security certification. See docs/INTELLIGENCE.md.
+
+## v0.22 contracts and synthetic verification
+
+Contracts contain fixed requirement IDs, not executable commands, module paths or secrets. The CLI status and MCP never run target code. The explicit synchronous adapter API executes caller-provided functions in the same process, not a sandbox; use trusted reviewed adapters and isolated synthetic test environments only. Rejection must be represented explicitly by null; operational exceptions are errors. A passing report is limited to the sampled adapter cases, cannot attest to production, tenant authorization, persistence, key lifecycle or complete tamper coverage, and does not authenticate the adapter or report. A digest identifies the normalized declaration, not source provenance or freshness. No automatic changes to existing policy gates or application code.
+
+## VERITAS v0.23
+
+The explicit synthetic adapter runner executes trusted local JavaScript with OS user privileges. Child processes, limited inherited environment, temporary working directories, input/output limits and direct-child timeouts are not a sandbox, network restriction or descendant process containment. Imported code and adapters can lie or access other resources. Never execute unreviewed code or provide production configuration. The runner only checks declared synthetic cases, selected flat record artifacts and observable lifecycle behavior, not complete persistence, authentication, real key provenance or production security. Reports are unsigned and entry digests do not cover transitive code.
+
+### EVIDENCE receipts (v0.24 development)
+Unsigned local checksums are not attestations. Git-visible before/after snapshots exclude ignored dependencies, external state and transient modifications; trusted adapters can fabricate results and are not sandboxed. Do not accept these receipts as production deployment authorization or proof of origin.
+
+## SOVEREIGN v0.30 assurance boundaries
+
+IMMUNE executes declared synthetic adapter variants, not automatic source mutation or independent fault injection. SPECTRE observes only explicit in-process AES-GCM initializations and rejects repeated key/nonce pairs within one observer by default; it cannot guarantee global uniqueness or observe completed or uninstrumented operations. ATLAS is a heuristic source-reference graph; imported runtime aggregates are unbound and untrusted. TWIN copies bounded Git-visible files for rehearsal, not an OS sandbox; adapters retain the current user's permissions and may access host resources. EVOLVE performs only a synthetic native signature-transition rehearsal, not production migration or quantum-readiness certification.
+
+The combined gate requires matching valid Git-visible policy identity, compatible passing receipts, current source/engine/runtime match and static policy success. It is a local control, not an independent attestation. Unsigned receipts can be fabricated, test adapters can lie, and ignored/transitive code and environmental dependencies are not comprehensively captured. Protect the reviewed baseline, policy, test harness and CI independently. Do not execute untrusted adapters or test live secrets, financial data, or production systems. See docs/SOVEREIGN.md and docs/EVIDENCE.md. No automatic key destruction, policy weakening or deployment is authorized.

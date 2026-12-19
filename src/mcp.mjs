@@ -4,8 +4,11 @@ import { sentinel, cryptoInventory } from './sentinel.mjs';
 import {quantumPlan} from './quantum.mjs';
 import {securityCheck} from './agent-ready.mjs';
 import {project} from './project.mjs';
-const names = ['audit_crypto','generate_migration','list_crypto_rules','sentinel_review','crypto_inventory','quantum_migration','security_check'];
-const descriptions = ['Read-only heuristic audit of configured local project.','Read-only migration recommendations for configured project; never writes files.','List static crypto audit rules.','Read-only full-project heuristic policy review; requires a project policy.','Read-only inventory of detected cryptographic algorithm families.','Read-only quantum migration review plan, not a readiness assessment.','Read-only concise policy and coverage status with prioritized findings and next steps.'];
+import {contractStatus} from './contract.mjs';
+import {cryptoAtlas} from './atlas.mjs';
+import {evolvePlan} from './evolve.mjs';
+const names = ['audit_crypto','generate_migration','list_crypto_rules','sentinel_review','crypto_inventory','quantum_migration','security_check','contract_status','crypto_atlas','evolve_plan'];
+const descriptions = ['Read-only heuristic audit of configured local project.','Read-only migration recommendations for configured project; never writes files.','List static crypto audit rules.','Read-only full-project heuristic policy review; requires a project policy.','Read-only inventory of detected cryptographic algorithm families.','Read-only quantum migration review plan, not a readiness assessment.','Read-only concise policy and coverage status with prioritized findings and next steps.','Read-only contract declaration status; no target execution or verification claims.','Read-only source-reference graph; not runtime dependencies.','Read-only migration review with required evidence; no execution or changes.'];
 const tools = names.map((name,i)=>({name,description:descriptions[i],inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}}));
 export function serve(directory) {
   const root=project(directory);
@@ -21,7 +24,7 @@ export function serve(directory) {
     if (r.method==='initialize') {
       if (initialized || typeof r.params?.protocolVersion!=='string') return fail(-32602,'Invalid initialization');
       initialized=true;
-      return ok({protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'kryptweave',version:'0.21.0'}});
+      return ok({protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'kryptweave',version:'0.30.0'}});
     }
     if (r.method==='ping') return ok({});
     if (!ready) return fail(-32000,'Initialize first');
@@ -30,7 +33,7 @@ export function serve(directory) {
     const name=r.params?.name, args=r.params?.arguments??{};
     if (!names.includes(name) || !args || typeof args!=='object' || Array.isArray(args) || Object.keys(args).length) return fail(-32602,'Unknown tool or invalid arguments');
     try {
-      const result=name==='list_crypto_rules'?rules.map(({pattern,...rest})=>rest):name==='audit_crypto'?audit(root):name==='sentinel_review'?sentinel(root):name==='crypto_inventory'?cryptoInventory(root):name==='quantum_migration'?quantumPlan(root):name==='security_check'?securityCheck(root):plan(audit(root));
+      const result=name==='list_crypto_rules'?rules.map(({pattern,...rest})=>rest):name==='audit_crypto'?audit(root):name==='sentinel_review'?sentinel(root):name==='crypto_inventory'?cryptoInventory(root):name==='quantum_migration'?quantumPlan(root):name==='security_check'?securityCheck(root):name==='contract_status'?contractStatus(root):name==='crypto_atlas'?cryptoAtlas(root):name==='evolve_plan'?evolvePlan(root):plan(audit(root));
       return ok({content:[{type:'text',text:JSON.stringify(result)}]});
     } catch { return ok({isError:true,content:[{type:'text',text:'Local operation failed.'}]}); }
   }

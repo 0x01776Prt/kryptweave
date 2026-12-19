@@ -28,3 +28,13 @@ Persistent vault operations are explicit SDK/CLI calls, never MCP tools. Never r
 Source intelligence: same-file bounded AST hints are not complete semantic or taint analysis. Do not treat unresolved names or a clean report as proof of security. Alias-derived findings do not authorize new AutoFix patterns.
 
 For the first project review use `kryptweave check . --json` or the read-only MCP `security_check` tool. A missing or invalid policy, incomplete scan, or failed configured threshold never passes. `agent-setup` only probes the local server and prints configuration; do not register or send project findings to an external assistant without approval.
+
+Read `contract_status` before asserting cryptographic behavior. A declaration is not evidence. Only explicitly approved, reviewed synthetic adapter tests may execute; MCP never executes adapters. Do not suppress required claims or treat unsupported lifecycle checks as passing.
+
+VERITAS executes reviewed synthetic application adapters only with explicit user approval (`veritas DIRECTORY --adapter=RELATIVE.mjs --allow-exec`). No automatic discovery or MCP execution. A subprocess is not a sandbox. Never connect a production service, copy secrets, weaken contracts, or interpret synthetic tests as production assurance.
+
+### EVIDENCE (development)
+Use `evidence run` only for explicitly approved, reviewed synthetic adapters. Compare receipts with `evidence compare` and check source drift with `evidence status`; never treat an unsigned receipt as independent proof or bypass an incompatible/blocked gate. See `docs/EVIDENCE.md`.
+
+### SOVEREIGN (development)
+Use `crypto_atlas` and `evolve_plan` only for read-only source review; neither proves deployed usage. `sovereign review` is not a security pass. `immune` and `twin` run explicitly approved, reviewed synthetic adapters only, never production or unknown code. SPECTRE observes only explicit native AES-GCM initializations in one observer. Do not disable reuse protection for real data. `sovereign gate` requires current passing policy and compatible source-bound receipts, but receipts are unsigned. Never alter a test, baseline or policy merely to pass. No automatic PQ migration, key deletion or deployment.

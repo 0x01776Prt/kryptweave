@@ -7,7 +7,8 @@ const root=fileURLToPath(new URL('..',import.meta.url)),node=process.execPath;
 const py=process.env.KW_PYTHON || 'python3';
 if(!pqStatus().available){console.error('[BLOCKED] Native post-quantum provider required; use supported Node 24+.');process.exit(2);}
 const steps=[
- ['Node all tests',node,['--test'],root],
+ ['Node all tests',node,['--test','--test-concurrency=2'],root],
+ ['Sovereign acceptance',node,['tools/sovereign-demo.mjs'],root],
  ['PQ demo',node,['examples/pq-demo.mjs'],root],
  ['Vault demo',node,['examples/vault-demo.mjs'],root],
  ['AutoFix demo',node,['examples/autofix-demo.mjs'],root],

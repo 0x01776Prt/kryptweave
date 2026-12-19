@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kryptweave"
-version = "0.21.0"
+version = "0.30.0"
 license = {text = "MIT"}
 description = "Experimental KryptWeave symmetric interoperability SDK"
 requires-python = ">=3.10"
