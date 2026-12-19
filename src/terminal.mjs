@@ -12,7 +12,7 @@ export {project} from './project.mjs';
 export const root = fileURLToPath(new URL('..', import.meta.url));
 const cli = fileURLToPath(new URL('../bin/kryptweave.mjs',import.meta.url));
 export function mcpConfig(dir) {return {mcpServers:{kryptweave:{command:process.execPath,args:[cli,'mcp',project(dir)]}}};}
-export function doctor(){return {version:'0.19.0',node:process.version,openssl:process.versions.openssl,platform:process.platform,arch:process.arch,pq:pqStatus(),interface:'terminal-only',experimental:true};}
+export function doctor(){return {version:'0.20.0',node:process.version,openssl:process.versions.openssl,platform:process.platform,arch:process.arch,pq:pqStatus(),interface:'terminal-only',experimental:true};}
 export function writeReport(file,report){fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n',{flag:'wx',mode:0o600});}
 const json=x=>JSON.stringify(x,null,2);
 export function review(dir){const report=audit(project(dir));return {report,gate:gate(report),plan:plan(report),pq:pqStatus()};}
@@ -42,7 +42,7 @@ export async function terminal(directory='.',{ask,print=console.log}={}){
   try{
     dir=project(directory);
     for(;;){
-      print(`\n${accent('K R Y P T W E A V E  /  0.19.0')}\nTERMINAL WORKSPACE  •  EXPERIMENTAL\nProject: ${json(dir)}\nNative PQ: ${pqStatus().available?'READY':'UNAVAILABLE'}\n\n  1  Select project\n  2  Audit + migration + security gate\n  3  Quantum inventory & runtime\n  4  AutoFix preview / approved apply\n  5  Rollback by preview ID\n  6  Crypto lab (synthetic)\n  7  Vault lab (synthetic)\n  8  Benchmark lab\n  9  Export JSON report\n 10  MCP configuration\n 11  Node test suite\n 12  Full release verification\n 13  Runtime doctor\n 14  Project setup / create policy\n 15  Protect / check project policy\n 16  CI integration\n 17  Continuous protection (watch)\n 18  Compare algorithms\n 19  AI integration wizard\n 20  Install user-local command\n 21  Remove user-local command\n 22  Application integration wizard\n 23  Verify release artifact\n 24  Sentinel / policy review\n 25  Export SARIF report\n 26  Cryptographic inventory\n 27  Autopilot / staged onboarding\n 28  Quantum migration plan\n 29  Export candidate CBOM\n 30  Persistent vault storage guide\n 31  Runtime crypto policy guide\n  0  Exit`);
+      print(`\n${accent('K R Y P T W E A V E  /  0.20.0')}\nTERMINAL WORKSPACE  •  EXPERIMENTAL\nProject: ${json(dir)}\nNative PQ: ${pqStatus().available?'READY':'UNAVAILABLE'}\n\n  1  Select project\n  2  Audit + migration + security gate\n  3  Quantum inventory & runtime\n  4  AutoFix preview / approved apply\n  5  Rollback by preview ID\n  6  Crypto lab (synthetic)\n  7  Vault lab (synthetic)\n  8  Benchmark lab\n  9  Export JSON report\n 10  MCP configuration\n 11  Node test suite\n 12  Full release verification\n 13  Runtime doctor\n 14  Project setup / create policy\n 15  Protect / check project policy\n 16  CI integration\n 17  Continuous protection (watch)\n 18  Compare algorithms\n 19  AI integration wizard\n 20  Install user-local command\n 21  Remove user-local command\n 22  Application integration wizard\n 23  Verify release artifact\n 24  Sentinel / policy review\n 25  Export SARIF report\n 26  Cryptographic inventory\n 27  Autopilot / staged onboarding\n 28  Quantum migration plan\n 29  Export candidate CBOM\n 30  Persistent vault storage guide\n 31  Runtime crypto policy guide\n  0  Exit`);
       const choice=(await ask('Select [0-30]: ')).trim();
       try{
         switch(choice){

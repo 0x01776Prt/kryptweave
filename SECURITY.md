@@ -85,3 +85,7 @@ https://github.com/0x01776Prt/kryptweave/security/advisories/new
 
 Do not disclose sensitive information or vulnerability details
 in public issues.
+
+## v0.20 bounded source intelligence
+
+Same-file syntax-only hints resolve earlier unique top-level const aliases, selected TypeScript wrappers and candidate hash handles. Ambiguous names, nested scopes and dynamic expressions are not propagated. No semantic binding, complete dataflow, mutation/alias analysis, module resolution or runtime proof. A const object or buffer can still be mutated; handle and nonce hints can be wrong. Ambiguous renamed imports may be missed. Existing generic method-name heuristics remain. No source values are included in findings; relative paths can be sensitive. No new automatic fixes, enforcement boundary or security certification. See docs/INTELLIGENCE.md.
