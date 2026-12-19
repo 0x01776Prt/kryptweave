@@ -36,6 +36,18 @@ The Evolution release and its verification counts below remain pinned to v0.20.0
 
 The first command gives policy/coverage blockers, prioritized findings and next actions. The second actually probes the local MCP server and prints a project-scoped Claude Code registration command and generic stdio configuration. Nothing is installed into your assistant or edited automatically. Missing policy never counts as a pass. Read the [Agent Ready guide](docs/AGENT-READY.md) for exit codes, privacy and limitations. This development feature is not part of the downloadable Evolution release.
 
+## Contract / evidence before confidence (main, v0.22 development)
+
+A declaration is not evidence. A passing static scan is not a passing application test. The new contract schema explicitly separates these concepts. Run a built-in synthetic demonstration against **native Node Crypto**, not the KryptWeave encryption SDK:
+
+```sh
+./kryptweave contract-demo
+./kryptweave contract-demo --omit-context # deliberate defect: expected exit 2
+./kryptweave contract /path/to/project --init # preview only
+```
+
+Create a contract explicitly with `--init --apply`; read it with `contract /path/to/project`. The latter never returns a verification pass just because a contract exists. An opt-in synchronous adapter API runs synthetic round-trip, wrong-key, wrong-context and sampled tamper tests in the caller's process. Lifecycle requirements remain unverified until supported. The [Contract guide](docs/CONTRACT.md) explains how to use existing encryption code, the adapter boundary, evidence scope and limitations. MCP `contract_status` only reads the declaration. No target code is executed by it. This is development work, not part of Evolution v0.20.0; existing release metrics below remain pinned.
+
 ## 00 / Read the source. Not the hype.
 
 | **141** | **14** | **31** | **6** | **4** |

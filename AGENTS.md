@@ -28,3 +28,5 @@ Persistent vault operations are explicit SDK/CLI calls, never MCP tools. Never r
 Source intelligence: same-file bounded AST hints are not complete semantic or taint analysis. Do not treat unresolved names or a clean report as proof of security. Alias-derived findings do not authorize new AutoFix patterns.
 
 For the first project review use `kryptweave check . --json` or the read-only MCP `security_check` tool. A missing or invalid policy, incomplete scan, or failed configured threshold never passes. `agent-setup` only probes the local server and prints configuration; do not register or send project findings to an external assistant without approval.
+
+Read `contract_status` before asserting cryptographic behavior. A declaration is not evidence. Only explicitly approved, reviewed synthetic adapter tests may execute; MCP never executes adapters. Do not suppress required claims or treat unsupported lifecycle checks as passing.

@@ -89,3 +89,7 @@ in public issues.
 ## v0.20 bounded source intelligence
 
 Same-file syntax-only hints resolve earlier unique top-level const aliases, selected TypeScript wrappers and candidate hash handles. Ambiguous names, nested scopes and dynamic expressions are not propagated. No semantic binding, complete dataflow, mutation/alias analysis, module resolution or runtime proof. A const object or buffer can still be mutated; handle and nonce hints can be wrong. Ambiguous renamed imports may be missed. Existing generic method-name heuristics remain. No source values are included in findings; relative paths can be sensitive. No new automatic fixes, enforcement boundary or security certification. See docs/INTELLIGENCE.md.
+
+## v0.22 contracts and synthetic verification
+
+Contracts contain fixed requirement IDs, not executable commands, module paths or secrets. The CLI status and MCP never run target code. The explicit synchronous adapter API executes caller-provided functions in the same process, not a sandbox; use trusted reviewed adapters and isolated synthetic test environments only. Rejection must be represented explicitly by null; operational exceptions are errors. A passing report is limited to the sampled adapter cases, cannot attest to production, tenant authorization, persistence, key lifecycle or complete tamper coverage, and does not authenticate the adapter or report. A digest identifies the normalized declaration, not source provenance or freshness. No automatic changes to existing policy gates or application code.

@@ -2,11 +2,11 @@
 import { preview, apply, rollback } from '../src/autofix.mjs';
 import { audit, plan, gate } from '../src/audit.mjs';
 const [cmd,...args] = process.argv.slice(2);
-const help = 'KryptWeave 0.21.0 (experimental)\n  audit [directory] [--json] [--fail-on=high|medium|info|none]\n  fix [directory] --dry-run [--file=relative.js]\n  fix [directory] --apply --file=relative.js --expect=PREVIEW_ID\n  rollback [directory] --file=relative.js --expect=PREVIEW_ID\n  verify [directory] [--json] [--fail-on=high|medium|info|none]\n  mcp [directory]\n  pq-status\n  menu [directory]\n  doctor\n  lab symmetric|password|pq|vault|bench\n  review [directory] [--output=NEW.json]\n  mcp-config [directory]\n  init [directory] [--profile=standard|strict|pq] [--apply]\n  policy [directory]\n  protect [directory] [--watch] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  watch [directory] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  compare [--json]\n  ai [directory]\n  check [directory] [--json]\n  agent-setup [directory]\n  install-global [--apply]\n  uninstall [--apply]\n  ci [directory]\n  integrate [directory] [--stack=auto|node|python|both] [--apply --expect=PREVIEW_ID]\n  sentinel [directory] [--base=FULL_COMMIT_ID] [--format=text|json|sarif] [--output=NEW_FILE]\n  autopilot [directory] [--stack=auto|node|python|both] [--profile=standard|strict|pq] [--json] [--stage=policy|integration --expect=PREVIEW_ID]\n  inventory [directory] [--output=NEW.json]\n  quantum [directory] [--json] [--output=NEW.json]\n  cbom [directory] [--output=NEW.json]\n  vault-store init|status FILE --tenant=ID --password-stdin\n  vault-store backup SOURCE DEST --tenant=ID --password-stdin\n  vault-store rotate SOURCE DEST --tenant=ID --expect-version=N --password-stdin\n  firewall-policy --allow=seal,open --context-root=tenant/demo\n  release-verify ARTIFACT MANIFEST [TRUSTED-PUBLIC.pem SIGNATURE]\n  --version';
+const help = 'KryptWeave 0.22.0 (experimental)\n  audit [directory] [--json] [--fail-on=high|medium|info|none]\n  fix [directory] --dry-run [--file=relative.js]\n  fix [directory] --apply --file=relative.js --expect=PREVIEW_ID\n  rollback [directory] --file=relative.js --expect=PREVIEW_ID\n  verify [directory] [--json] [--fail-on=high|medium|info|none]\n  mcp [directory]\n  pq-status\n  menu [directory]\n  doctor\n  lab symmetric|password|pq|vault|bench\n  review [directory] [--output=NEW.json]\n  mcp-config [directory]\n  init [directory] [--profile=standard|strict|pq] [--apply]\n  policy [directory]\n  protect [directory] [--watch] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  watch [directory] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  compare [--json]\n  ai [directory]\n  check [directory] [--json]\n  contract [directory] [--init [--apply]]\n  contract-demo [directory] [--omit-context]\n  agent-setup [directory]\n  install-global [--apply]\n  uninstall [--apply]\n  ci [directory]\n  integrate [directory] [--stack=auto|node|python|both] [--apply --expect=PREVIEW_ID]\n  sentinel [directory] [--base=FULL_COMMIT_ID] [--format=text|json|sarif] [--output=NEW_FILE]\n  autopilot [directory] [--stack=auto|node|python|both] [--profile=standard|strict|pq] [--json] [--stage=policy|integration --expect=PREVIEW_ID]\n  inventory [directory] [--output=NEW.json]\n  quantum [directory] [--json] [--output=NEW.json]\n  cbom [directory] [--output=NEW.json]\n  vault-store init|status FILE --tenant=ID --password-stdin\n  vault-store backup SOURCE DEST --tenant=ID --password-stdin\n  vault-store rotate SOURCE DEST --tenant=ID --expect-version=N --password-stdin\n  firewall-policy --allow=seal,open --context-root=tenant/demo\n  release-verify ARTIFACT MANIFEST [TRUSTED-PUBLIC.pem SIGNATURE]\n  --version';
 try {
   if (!cmd && process.stdin.isTTY && process.stdout.isTTY) { const {terminal}=await import('../src/terminal.mjs'); await terminal(); }
   else if (!cmd || ['--help','-h','help'].includes(cmd)) console.log(help);
-  else if (cmd==='--version') console.log('0.21.0');
+  else if (cmd==='--version') console.log('0.22.0');
   else if (cmd==='firewall-policy') {const {firewallPolicyCommand}=await import('../src/firewall.mjs');console.log(JSON.stringify(firewallPolicyCommand(args),null,2));}
   else if (['menu','doctor','lab','review','mcp-config'].includes(cmd)) {
     const t=await import('../src/terminal.mjs');
@@ -72,6 +72,20 @@ try {
     if(dirs.length>1||flags.some(a=>!(a==='--apply'||/^--stack=(auto|node|python|both)$/.test(a)||/^--expect=[a-f0-9]{64}$/.test(a)))||new Set(flags.map(a=>a.split('=')[0])).size!==flags.length)throw Error('invalid integration arguments');
     const {integration}=await import('../src/integration.mjs');
     console.log(JSON.stringify(integration(dirs[0]??'.',{stack:flags.find(a=>a.startsWith('--stack='))?.slice(8)??'auto',apply:flags.includes('--apply'),expect:flags.find(a=>a.startsWith('--expect='))?.slice(9)}),null,2));
+  }
+  else if(cmd==='contract'||cmd==='contract-demo') {
+    const dirs=args.filter(a=>!a.startsWith('-')),flags=args.filter(a=>a.startsWith('-'));
+    const allowed=cmd==='contract'?['--init','--apply']:['--omit-context'];
+    if(dirs.length>1||new Set(flags).size!==flags.length||flags.some(a=>!allowed.includes(a))||flags.includes('--apply')&&!flags.includes('--init'))throw Error('invalid contract arguments');
+    const {contractStatus,initContract,readContract}=await import('../src/contract.mjs');
+    let result;
+    if(cmd==='contract-demo'){
+      const {contractDemo}=await import('../src/contract-demo.mjs');
+      result=contractDemo(dirs.length?readContract(dirs[0]):undefined,{omitContext:flags.includes('--omit-context')});
+      if(!result.gate)process.exitCode=2;
+    }else if(flags.includes('--init'))result=initContract(dirs[0]??'.',{apply:flags.includes('--apply')});
+    else {result=contractStatus(dirs[0]??'.');process.exitCode=result.state==='invalid'?1:2;}
+    console.log(JSON.stringify(result,null,2));
   }
   else if(cmd==='check'||cmd==='agent-setup') {
     const dirs=args.filter(a=>!a.startsWith('-')),flags=args.filter(a=>a.startsWith('-'));

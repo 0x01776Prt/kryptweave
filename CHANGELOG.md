@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.0 — Contract development candidate
+
+- Normalize expected AES-GCM finalization rejection in the synthetic demo across legacy Node Crypto and OpenSSL 4.1 provider errors; unrelated errors still block.
+- Strict declarative crypto contracts, canonical digest, exclusive creation and read-only status.
+- Explicit synthetic seal/open adapter verification; native Node Crypto demo with a deliberate missing-context negative control.
+- Read-only MCP `contract_status`; no implicit application execution, key access or production claims. Existing `verify` and `protect` semantics unchanged.
+
 ## 0.21.0 — Agent Ready development candidate
 
 - Add one-command read-only `check` with explicit policy/coverage blockers and actionable next steps.
