@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0 — Agent Ready development candidate
+
+- Add one-command read-only `check` with explicit policy/coverage blockers and actionable next steps.
+- Add `agent-setup` with local MCP handshake, tool discovery and rule-call probe, plus reviewed local Claude Code registration instructions.
+- Expose `security_check` as a seventh read-only MCP tool; add terminal shortcuts. No new dependencies or wire formats.
+
 ## 0.20.0 — Evolution development candidate
 
 - Extend AST analysis with bounded same-file, top-level immutable alias resolution and password-hash handle hints.
