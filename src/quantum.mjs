@@ -32,7 +32,7 @@ export function cryptoBom(plan){
     properties:[property('confidence','heuristic-candidate'),property('rules',[...asset.rules].sort().join(',')),property('deployment','unverified')]
   }));
   return {$schema:'https://cyclonedx.org/schema/bom-1.6.schema.json',bomFormat:'CycloneDX',specVersion:'1.6',version:1,
-    metadata:{properties:[property('generator','KryptWeave 0.17.0'),property('coverage',plan.coverage),property('unresolvedFamilyLocations',unresolved),property('scope','AST algorithm candidates only; not deployed assets'),property('note','See quantum plan for family-only evidence, exact source lines and limitations.')]},components};
+    metadata:{properties:[property('generator','KryptWeave 0.18.0'),property('coverage',plan.coverage),property('unresolvedFamilyLocations',unresolved),property('scope','AST algorithm candidates only; not deployed assets'),property('note','See quantum plan for family-only evidence, exact source lines and limitations.')]},components};
 }
 export function formatQuantum(p){
   const rows=[`KRYPTWEAVE QUANTUM MIGRATION | ${p.coverage}`,`Files ${p.stats.files} | Public-key review matches ${p.summary.publicKeyReviewMatches} | Legacy review matches ${p.summary.legacyReviewMatches}`];

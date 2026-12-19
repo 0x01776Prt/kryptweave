@@ -32,3 +32,9 @@ export class LocalVault {
 }
 export function createVault(options: {tenant: string}): LocalVault;
 export function unlockVault(snapshot: string, options: {tenant: string; password: string}): Promise<LocalVault>;
+
+export interface VaultFileOptions { tenant: string; password: string }
+export function createVaultFile(file: string, options: VaultFileOptions): Promise<VaultStatus>;
+export function openVaultFile(file: string, options: VaultFileOptions): Promise<LocalVault>;
+export function rotateVaultFile(source: string, destination: string, options: VaultFileOptions & {expectedVersion: number}): Promise<VaultStatus>;
+export function backupVaultFile(source: string, destination: string, options: VaultFileOptions): Promise<VaultStatus>;

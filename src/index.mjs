@@ -77,3 +77,5 @@ export async function verifyPassword(password, record) {
 
 export { generatePQKeys, pqSeal, pqOpen, generatePQSigningKeys, pqSign, pqVerify, pqStatus } from './pq.mjs';
 export { LocalVault, createVault, unlockVault } from './vault.mjs';
+
+export {createVaultFile,openVaultFile,rotateVaultFile,backupVaultFile} from './vault-store.mjs';

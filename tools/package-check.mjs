@@ -7,7 +7,7 @@ try{
  const result=spawnSync(npm,['pack','--dry-run','--ignore-scripts','--json'],{cwd:root,encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024});
  if(result.error||result.status!==0)throw Error('npm pack dry-run failed.');
  const [p]=JSON.parse(result.stdout);if(p.name!==meta.name||p.version!==meta.version)throw Error('Package identity mismatch.');
- const files=p.files.map(f=>f.path),required=['LICENSE','README.md','SECURITY.md','CHANGELOG.md','package.json','bin/kryptweave.mjs','src/index.mjs','src/index.d.ts','src/web.mjs','src/web.d.ts','src/release.mjs','src/sentinel.mjs','src/autopilot.mjs','src/quantum.mjs'];
+ const files=p.files.map(f=>f.path),required=['LICENSE','README.md','SECURITY.md','CHANGELOG.md','package.json','bin/kryptweave.mjs','src/index.mjs','src/index.d.ts','src/web.mjs','src/web.d.ts','src/release.mjs','src/sentinel.mjs','src/autopilot.mjs','src/quantum.mjs','src/vault-store.mjs','src/vault-store-cli.mjs','docs/VAULT-STORE.md'];
  for(const f of required)if(!files.includes(f))throw Error('Missing required package file: '+f);
  if(files.some(f=>!(/^(?:src|bin|docs)\//.test(f)||['LICENSE','README.md','SECURITY.md','CHANGELOG.md','package.json'].includes(f))||/(?:^|\/)(?:\.env(?:\.|$)|node_modules|\.venv[^/]*|\.git)(?:\/|$)|\.(?:pem|key|kwv)$/i.test(f)))throw Error('Unexpected file in package inventory.');
  if(meta.private!==true)throw Error('Publication guard must remain enabled before owner approval.');
