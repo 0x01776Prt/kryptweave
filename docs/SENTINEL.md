@@ -45,7 +45,7 @@ A policy failure returns 2 even when the report is successfully generated. Do no
 
 ## Cryptographic inventory
 
-`inventory` groups the scanner's algorithm-reference findings into broad families: RSA, classical elliptic-curve algorithms, SHA-256, post-quantum references, legacy digests/ciphers, AES-GCM, SHA-3 and password KDFs. It includes locations and review guidance; not a count of unique deployed assets. Direct JS/TS calls and selected configuration literals are recognized; non-JS sources use line matching. Dynamic values, dependencies and runtime configuration may be missed. A family match does not establish actual deployment or vulnerability. This is a KryptWeave JSON inventory, **not** a CycloneDX CBOM; structured standard export is a future milestone.
+`inventory` groups the scanner's algorithm-reference findings into broad families: RSA, classical elliptic-curve algorithms, SHA-256, post-quantum references, legacy digests/ciphers, AES-GCM, SHA-3 and password KDFs. It includes locations and review guidance; not a count of unique deployed assets. Direct JS/TS calls and selected configuration literals are recognized; non-JS sources use line matching. Dynamic values, dependencies and runtime configuration may be missed. A family match does not establish actual deployment or vulnerability. This is a KryptWeave JSON inventory, **not** a CycloneDX CBOM; v0.17 adds a separate candidate CBOM export via `cbom` (see [Quantum Migration](QUANTUM.md)).
 
 ## Terminal / AI
 
