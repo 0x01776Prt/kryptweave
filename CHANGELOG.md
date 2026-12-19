@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.0 — Runtime crypto policy development candidate
+
+- Add opt-in Node SDK wrapper with immutable deny-by-default operation policy, explicit role-bound keys and segment-aware context restrictions.
+- Add policy validation CLI and terminal guide; no global interception, automatic migration, key export, or new wire formats.
+
 ## 0.18.0 — Persistent Vault development candidate
 
 - Add explicitly selected immutable encrypted snapshot files, verified create/rotation, backup and metadata-only CLI.

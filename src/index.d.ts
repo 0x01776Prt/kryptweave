@@ -38,3 +38,22 @@ export function createVaultFile(file: string, options: VaultFileOptions): Promis
 export function openVaultFile(file: string, options: VaultFileOptions): Promise<LocalVault>;
 export function rotateVaultFile(source: string, destination: string, options: VaultFileOptions & {expectedVersion: number}): Promise<VaultStatus>;
 export function backupVaultFile(source: string, destination: string, options: VaultFileOptions): Promise<VaultStatus>;
+
+export type FirewallOperation = 'seal' | 'open' | 'pqSeal' | 'pqOpen' | 'pqSign' | 'pqVerify' | 'hash' | 'hashPassword' | 'verifyPassword';
+export interface FirewallPolicy { readonly schema: 'kw-firewall-v1'; readonly allow: readonly FirewallOperation[]; readonly contextRoot: string }
+export interface FirewallBindings { symmetric?: KeyObject; kemPublic?: PQKeyPairComponents; kemPrivate?: PQKeyPairComponents; signPrivate?: KeyObject; signPublic?: KeyObject }
+export interface CryptoFirewall {
+  readonly policy: FirewallPolicy;
+  seal(data: string | Uint8Array, context: string): string;
+  open(envelope: string, context: string): Buffer;
+  pqSeal(data: string | Uint8Array, context: string): string;
+  pqOpen(envelope: string, context: string): Buffer;
+  pqSign(data: string | Uint8Array, context: string): string;
+  pqVerify(data: string | Uint8Array, signature: string, context: string): boolean;
+  hash(data: string | Uint8Array): string;
+  hashPassword(password: string): Promise<string>;
+  verifyPassword(password: string, record: string): Promise<boolean>;
+}
+export const firewallOperations: readonly FirewallOperation[];
+export function validateFirewallPolicy(policy: FirewallPolicy): FirewallPolicy;
+export function createCryptoFirewall(policy: FirewallPolicy, bindings: FirewallBindings): Readonly<CryptoFirewall>;

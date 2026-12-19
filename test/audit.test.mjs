@@ -26,7 +26,7 @@ test('hidden dirs, dependencies, secret filenames, symlinks and oversized files 
   const r=audit(root);assert.equal(r.stats.files,1);assert.equal(r.findings.length,1);assert.equal(r.counts.info,1);assert.equal(r.stats.truncated,true);assert.equal(gate(r),false);
 });
 test('CLI status codes and JSON',()=>{
-  assert.equal(run('--version').stdout.trim(),'0.18.0');
+  assert.equal(run('--version').stdout.trim(),'0.19.0');
   const r=run('audit',demo,'--json','--fail-on=high');assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).counts.high,4);
   assert.equal(run('audit',demo).status,0);assert.equal(run('fix',demo).status,1);assert.equal(run('fix',demo,'--dry-run').status,0);assert.equal(run('audit',demo,'--fail-on=bad').status,1);
 });

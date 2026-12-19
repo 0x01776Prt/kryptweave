@@ -73,6 +73,10 @@ Offline release manifests bind a regular file's basename, length and SHA-256 dig
 
 Experimental single-operator POSIX storage of unchanged kwv1 snapshots. The private directory and all ancestors must be trusted and stable; permissions and link checks are not a sandbox or race-proof against concurrent hostile changes. File and directory fsync are requested; durability depends on the filesystem/device. Publication errors after linking may leave a complete destination; inspect it and never blindly retry. No latest-version pointer, rollback prevention, locking across operators, usage accounting, deletion, KMS/HSM or disaster recovery orchestration. Old snapshots retain old keys and passphrases. The CLI accepts a bounded passphrase via non-TTY stdin, never arguments or MCP. JavaScript strings and OS buffers cannot be guaranteed erased. Use only synthetic data before independent review.
 
+## v0.19 runtime crypto policy
+
+Opt-in Node wrapper for trusted application code only. Allowed operations use pre-bound key roles and fixed SDK primitives. Context namespace checks are not authentication or authorization; derive context from trusted state. No global interception, host isolation, runtime policy reload, key lifecycle/usage accounting, rate limiting or enforcement of calls outside the wrapper. Existing SDK, Vault, other languages and direct crypto APIs bypass it. Policy is not authenticated; untrusted code in the same process can bypass controls. No production use before independent review.
+
 ## Responsible disclosure
 
 Report potential vulnerabilities privately through:

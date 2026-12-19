@@ -79,3 +79,5 @@ export { generatePQKeys, pqSeal, pqOpen, generatePQSigningKeys, pqSign, pqVerify
 export { LocalVault, createVault, unlockVault } from './vault.mjs';
 
 export {createVaultFile,openVaultFile,rotateVaultFile,backupVaultFile} from './vault-store.mjs';
+
+export {createCryptoFirewall,validateFirewallPolicy,firewallOperations} from './firewall.mjs';
