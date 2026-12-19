@@ -19,7 +19,7 @@ try{
  if(args.some(a=>!/^--profile=(core|full|python|go)$/.test(a)&&!['--yes','--no-menu','--dry-run'].includes(a))||new Set(args.map(a=>a.split('=')[0])).size!==args.length)throw Error('Invalid setup flags; use --help.');
  if(Number(process.versions.node.split('.')[0])<22)throw Error('Node >=22 required.');
  let profile=args.find(a=>a.startsWith('--profile='))?.slice(10);
- console.log('\nK R Y P T W E A V E  /  0.20.0\nTERMINAL INSTALLER  •  EXPERIMENTAL\n');
+ console.log('\nK R Y P T W E A V E  /  0.21.0\nTERMINAL INSTALLER  •  EXPERIMENTAL\n');
  console.log(`Node ${process.version} | ${process.platform}/${process.arch} | PQ ${pqStatus().available?'READY':'UNAVAILABLE'}`);
  if(!profile){if(!tty)throw Error('Use --profile=core|full|python|go --yes in non-interactive mode.');rl=createInterface({input:process.stdin,output:process.stdout});console.log('\n  1  Core — Node, CLI, audit, crypto, MCP, terminal\n  2  Full — Core + native PQ + Python + Go + interop + release gate\n  3  Core + Python SDK\n  4  Core + Go SDK\n  0  Exit');const answer=(await rl.question('Select [0-4]: ')).trim();if(answer==='0'){rl.close();process.exit(0);}profile=profiles[Number(answer)-1];if(!profile)throw Error('Invalid selection.');}
  const wantPy=profile==='python'||profile==='full',wantGo=profile==='go'||profile==='full';

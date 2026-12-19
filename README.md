@@ -25,6 +25,17 @@ Local SDKs · source intelligence · policy gates · post-quantum migration · k
 > [!IMPORTANT]
 > **Experimental public preview — v0.20.0.** Not independently audited. Not production-ready. Use synthetic data only. Do not use real credentials, financial data, production keys or sensitive information. KryptWeave wraps established primitives and adds experimental formats and developer controls; passing tests does not establish cryptographic security.
 
+## Agent Ready / first project check (main, v0.21 development)
+
+The Evolution release and its verification counts below remain pinned to v0.20.0. The current development branch adds a shorter, read-only workflow for a reviewed local checkout with dependencies installed:
+
+```sh
+./kryptweave check /path/to/project
+./kryptweave agent-setup /path/to/project
+```
+
+The first command gives policy/coverage blockers, prioritized findings and next actions. The second actually probes the local MCP server and prints a project-scoped Claude Code registration command and generic stdio configuration. Nothing is installed into your assistant or edited automatically. Missing policy never counts as a pass. Read the [Agent Ready guide](docs/AGENT-READY.md) for exit codes, privacy and limitations. This development feature is not part of the downloadable Evolution release.
+
 ## 00 / Read the source. Not the hype.
 
 | **141** | **14** | **31** | **6** | **4** |
