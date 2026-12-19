@@ -64,3 +64,12 @@ The generated adapters only perform existing kws1 symmetric encryption, fail if 
 ## v0.14 distribution integrity and public preview
 
 Offline release manifests bind a regular file's basename, length and SHA-256 digest. Optional detached Ed25519 signatures are verified only against an explicitly supplied, independently trusted public key. Hash-only checks are not publisher authentication. This tool does not establish trust, enforce freshness, prevent signed-release rollback, safely extract untrusted archives, protect signing keys, or prevent concurrent replacement after verification. Do not use a verifier taken from an unverified download as the sole basis of trust. The bundle carries no maintainer signing key or signature. Package inventory checks are not secret scans, advisory checks or supply-chain attestations. Publication guard remains enabled. The owner must configure a private disclosure channel before public distribution; do not post actual secrets or exploit details in public issues.
+
+## Responsible disclosure
+
+Report potential vulnerabilities privately through:
+
+https://github.com/0x01776Prt/kryptweave/security/advisories/new
+
+Do not disclose sensitive information or vulnerability details
+in public issues.
