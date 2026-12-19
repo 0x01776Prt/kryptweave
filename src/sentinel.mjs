@@ -5,7 +5,7 @@ import {project, protect} from './project.mjs';
 import {rules} from './rules.mjs';
 
 const priorities={high:0,medium:1,info:2};
-const version='0.15.0';
+const version='0.16.0';
 const maxGitOutput=4*1024*1024;
 // Git context is optional and informational. Never restrict the audit to changed files.
 function git(root,args){

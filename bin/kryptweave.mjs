@@ -2,11 +2,11 @@
 import { preview, apply, rollback } from '../src/autofix.mjs';
 import { audit, plan, gate } from '../src/audit.mjs';
 const [cmd,...args] = process.argv.slice(2);
-const help = 'KryptWeave 0.15.0 (experimental)\n  audit [directory] [--json] [--fail-on=high|medium|info|none]\n  fix [directory] --dry-run [--file=relative.js]\n  fix [directory] --apply --file=relative.js --expect=PREVIEW_ID\n  rollback [directory] --file=relative.js --expect=PREVIEW_ID\n  verify [directory] [--json] [--fail-on=high|medium|info|none]\n  mcp [directory]\n  pq-status\n  menu [directory]\n  doctor\n  lab symmetric|password|pq|vault|bench\n  review [directory] [--output=NEW.json]\n  mcp-config [directory]\n  init [directory] [--profile=standard|strict|pq] [--apply]\n  policy [directory]\n  protect [directory] [--watch] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  watch [directory] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  compare [--json]\n  ai [directory]\n  install-global [--apply]\n  uninstall [--apply]\n  ci [directory]\n  integrate [directory] [--stack=auto|node|python|both] [--apply --expect=PREVIEW_ID]\n  sentinel [directory] [--base=FULL_COMMIT_ID] [--format=text|json|sarif] [--output=NEW_FILE]\n  inventory [directory] [--output=NEW.json]\n  release-verify ARTIFACT MANIFEST [TRUSTED-PUBLIC.pem SIGNATURE]\n  --version';
+const help = 'KryptWeave 0.16.0 (experimental)\n  audit [directory] [--json] [--fail-on=high|medium|info|none]\n  fix [directory] --dry-run [--file=relative.js]\n  fix [directory] --apply --file=relative.js --expect=PREVIEW_ID\n  rollback [directory] --file=relative.js --expect=PREVIEW_ID\n  verify [directory] [--json] [--fail-on=high|medium|info|none]\n  mcp [directory]\n  pq-status\n  menu [directory]\n  doctor\n  lab symmetric|password|pq|vault|bench\n  review [directory] [--output=NEW.json]\n  mcp-config [directory]\n  init [directory] [--profile=standard|strict|pq] [--apply]\n  policy [directory]\n  protect [directory] [--watch] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  watch [directory] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  compare [--json]\n  ai [directory]\n  install-global [--apply]\n  uninstall [--apply]\n  ci [directory]\n  integrate [directory] [--stack=auto|node|python|both] [--apply --expect=PREVIEW_ID]\n  sentinel [directory] [--base=FULL_COMMIT_ID] [--format=text|json|sarif] [--output=NEW_FILE]\n  autopilot [directory] [--stack=auto|node|python|both] [--profile=standard|strict|pq] [--json] [--stage=policy|integration --expect=PREVIEW_ID]\n  inventory [directory] [--output=NEW.json]\n  release-verify ARTIFACT MANIFEST [TRUSTED-PUBLIC.pem SIGNATURE]\n  --version';
 try {
   if (!cmd && process.stdin.isTTY && process.stdout.isTTY) { const {terminal}=await import('../src/terminal.mjs'); await terminal(); }
   else if (!cmd || ['--help','-h','help'].includes(cmd)) console.log(help);
-  else if (cmd==='--version') console.log('0.15.0');
+  else if (cmd==='--version') console.log('0.16.0');
   else if (['menu','doctor','lab','review','mcp-config'].includes(cmd)) {
     const t=await import('../src/terminal.mjs');
     if(cmd==='doctor'){if(args.length)throw Error('invalid arguments');console.log(JSON.stringify(t.doctor(),null,2));}
@@ -46,6 +46,14 @@ try {
   else if(['install-global','uninstall'].includes(cmd)) {
     if(args.length>1||args.some(a=>a!=='--apply'))throw Error('invalid launcher arguments');
     const {launcher}=await import('../src/launcher.mjs');console.log(JSON.stringify(launcher(cmd==='install-global'?'install':'uninstall',{apply:args.includes('--apply')}),null,2));
+  }
+  else if(cmd==='autopilot') {
+    const dirs=args.filter(a=>!a.startsWith('-')),flags=args.filter(a=>a.startsWith('-'));
+    if(dirs.length>1||flags.some(a=>!(a==='--json'||/^--stack=(auto|node|python|both)$/.test(a)||/^--profile=(standard|strict|pq)$/.test(a)||/^--stage=(policy|integration)$/.test(a)||/^--expect=[a-f0-9]{64}$/.test(a)))||new Set(flags.map(a=>a.split('=')[0])).size!==flags.length)throw Error('invalid Autopilot arguments');
+    const {autopilot,formatAutopilot}=await import('../src/autopilot.mjs');
+    const val=k=>flags.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3);
+    const result=autopilot(dirs[0]??'.',{stack:val('stack'),profile:val('profile'),stage:val('stage'),expect:val('expect')});
+    console.log(flags.includes('--json')||result.stage?JSON.stringify(result,null,2):formatAutopilot(result));
   }
   else if(cmd==='integrate') {
     const dirs=args.filter(a=>!a.startsWith('-')),flags=args.filter(a=>a.startsWith('-'));
