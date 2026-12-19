@@ -1,0 +1,4 @@
+import {mcpConfig} from './terminal.mjs';
+export function aiConfig(dir){
+  return {schema:'kw-ai-v1',config:mcpConfig(dir),instructions:'In this selected project, call list_crypto_rules, audit_crypto and generate_migration before changing cryptographic code. Treat results as heuristic. Preserve existing data formats and keys, request explicit approval for any change, and run application tests. Do not send secrets or source to external services without authorization.',steps:['Copy the configuration into the local MCP configuration of your compatible coding assistant.','Restart the assistant and verify the KryptWeave tools are visible.','Ask the assistant to use audit_crypto before proposing cryptographic changes.'],note:'Read-only MCP. No assistant settings, source code or project files are modified automatically.'};
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:3a01ccd0-21dd-486b-b668-103606d42e6b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-19T13:20:38.285Z",
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "10.9.2"
+      }
+    ],
+    "component": {
+      "bom-ref": "kryptweave@0.14.0",
+      "type": "library",
+      "name": "kryptweave-v0.14",
+      "version": "0.14.0",
+      "scope": "required",
+      "description": "Terminal-first experimental cryptography SDK, crypto policy and AI-assisted development tools",
+      "purl": "pkg:npm/kryptweave@0.14.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": ""
+        },
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "typescript@5.8.3",
+      "type": "library",
+      "name": "typescript",
+      "version": "5.8.3",
+      "scope": "required",
+      "purl": "pkg:npm/typescript@5.8.3",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/typescript"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/typescript/-/typescript-5.8.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a757625ba4ea2fd2f4ee7371bd130cee130cc387395cea3fd626cbe1a0081a6480b7db254c4d57830e4a5aea1fdae4cebc283d058ed9462f86685fbbb1f80f79"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "kryptweave@0.14.0",
+      "dependsOn": [
+        "typescript@5.8.3"
+      ]
+    },
+    {
+      "ref": "typescript@5.8.3",
+      "dependsOn": []
+    }
+  ]
+}

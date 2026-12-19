@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kryptweave"
+version = "0.14.0"
+license = {text = "MIT"}
+description = "Experimental KryptWeave symmetric interoperability SDK"
+requires-python = ">=3.10"
+dependencies = ["cryptography>=46.0.4,<52"]
+
+[tool.setuptools.packages.find]
+include = ["kryptweave"]

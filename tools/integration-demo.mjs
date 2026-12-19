@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+const root=fileURLToPath(new URL('..',import.meta.url));
+const local=path.join(root,'.venv-kw',process.platform==='win32'?'Scripts/python.exe':'bin/python');
+const py=process.env.KW_PYTHON||(fs.existsSync(local)?local:'python3');
+const r=spawnSync(py,['tools/integration-smoke.py'],{cwd:root,stdio:'inherit',timeout:120000,env:{...process.env,KW_NODE:process.execPath}});
+if(r.error)console.error('Integration demo requires the Python SDK runtime; use Full or Python installer profile.');
+process.exitCode=r.error||r.status!==0?2:0;

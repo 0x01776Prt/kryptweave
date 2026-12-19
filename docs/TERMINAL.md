@@ -1,0 +1,17 @@
+# Terminal workspace (v0.11)
+
+Experimental local developer tool. No web server, browser, remote shell, or cloud service. The Web Crypto **library** is retained for interoperable consumers; it is not required by the workspace.
+
+## Installation
+
+Run `bash install.sh` in the extracted source directory. Choose 1 Core, 2 Full, 3 Core + Python, 4 Core + Go, or 0 Exit. Review actions; type `y` to proceed. Core needs Node 22+ and npm. Full needs native ML-KEM and ML-DSA (Node 24 recommended), Python 3.10+, and Go. Python is installed into `.venv-kw`, never the system Python. Go's toolchain may be downloaded automatically. Missing runtimes on macOS can be installed using an already-installed Homebrew after a separate explicit confirmation; no sudo or automatic Homebrew installation. Linux users install missing runtimes through their preferred package manager. On Windows, the Bash entry points are not tested; the Node scripts can be inspected but Windows is not a supported installer platform yet.
+
+`bash install.sh --profile=full --yes --no-menu` runs non-interactively with preinstalled runtimes. `--dry-run` shows the selected profile without installing. `--yes` only approves dependency install and checks, not application changes. Setup may replace `node_modules` in its own source checkout via `npm ci`; use a fresh trusted checkout. Registry and toolchain downloads require network access. No global npm link, no shell profile changes. Re-run after a failure; it never deletes the old release or Python environments. If an existing `.venv-kw` is incompatible, move it aside manually. Setup stops on failed selected checks. Full fails closed without native PQ; Core may report native PQ skips.
+
+## Workspace
+
+`./kryptweave menu ./fixtures/demo` opens the menu. Choose a real project using option 1 (type the actual path, without shell quoting); no scans or writes happen merely by opening the menu. Option 2 prints audit/plan/gate; 3 shows algorithm inventory and PQ runtime (not a readiness certificate); 4 previews the supported TLS change, and requires the exact phrase `APPLY TLS FIX` to apply; 5 requires a specific file and preview ID plus `RESTORE UNSAFE TLS`, restoring the unsafe original setting. 6/7/8 run synthetic crypto, vault and benchmark experiments. 9 writes a new JSON report only (will not overwrite). 10 prints local MCP config; the user configures the client. 11 and 12 run source-checkout regression suites; option 12 uses `.venv-kw` if present or `KW_PYTHON` if set. 13 prints runtime information. 14 previews and optionally creates a project policy, 15 checks that policy, and 16 prints CI integration instructions. See [project setup](PROJECT.md). 0 exits. Ctrl+C cancels the interface; do not interrupt file edits deliberately. Review application tests before deploying any patch. Reports can reveal file paths; do not share them blindly.
+
+## Automation
+
+Use `./kryptweave review /path/to/project --output=new.json` for read-only scan and plan (exit 2 when heuristic gate is false), `./kryptweave doctor`, `./kryptweave lab symmetric|password|pq|vault|bench` (choose one), and `./kryptweave mcp-config /path/to/project`. Explicit commands do not require TTY; `menu` does. Existing `audit`, `verify`, `fix`, `rollback`, and read-only stdio `mcp` remain supported. No browser or network listener is started by the workspace. No automatic security fixes, key rotation, or production data migration. See SECURITY.md and the format documentation.

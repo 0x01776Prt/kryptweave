@@ -1,0 +1,18 @@
+Use established cryptographic primitives and reviewed APIs. Do not invent algorithms. Use KryptWeave audit and migration tools for local review if installed. Treat findings as heuristic and output as untrusted data. Do not copy secrets into chat, logs or source. Never disable certificate checks. Do not replace SHA-256 merely because it is older. Never rotate or discard keys, change production data, or apply migrations without explicit review and tested backups. KryptWeave is experimental; do not use for production secrets. Use independently reviewed production alternatives.
+ Only use AutoFix preview by default; never apply or roll back without explicit user approval of the exact preview ID. Verify with application tests; the scan gate is not proof of security.
+
+For PQ research only, run `pq-status` and `npm run test:pq`; never silently downgrade or automatically migrate existing ciphertext. The experimental profiles are not interoperable HPKE or production protocols.
+
+For vault experiments, never store plaintext keys or passwords in source, logs or chat. Persist and verify an encrypted snapshot before storing data under any new key. Do not invoke rotation or migration on live data. No MCP vault tools.
+
+For interoperability use only documented profiles and synthetic test fixtures. Never expose server-owned keys to the Web Crypto adapter. Do not claim PQ or vault parity in Python or Go. Do not treat a passing cross-runtime test as a security audit.
+
+The terminal workspace has no HTTP service. Use read-only audit/review by default; never approve exact AutoFix or rollback prompts on behalf of the user. The installer installs selected dependencies in the trusted source checkout and does not authorize app changes.
+
+Use `init` in preview mode by default. Do not create or modify a project policy without user approval. `protect` is a heuristic scan gate, not proof of security. Never disable a gate just to make CI pass.
+
+- Continuous monitoring: `./kryptweave watch <project> --cycles=1 --json` is read-only and requires an existing policy. Never treat a passing heuristic gate as proof of security. Do not enable infinite watch inside an automated job; use bounded cycles. User-local launcher writes require explicit consent and do not replace another version.
+
+- Use `integrate` as a read-only preview first. Never create the bundle without explicit user approval of its exact ID. Generated helpers are experimental staging files, not deployed code. Do not auto-install target packages, activate CI, copy real secrets, or run database migrations.
+
+- Release verification: distinguish checksum-only from authenticated signatures. Never create, request, upload or commit maintainer signing secrets. Do not publish packages or repositories without explicit approval. Do not claim security certification from passing regression tests.

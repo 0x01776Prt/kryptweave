@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+import { preview, apply, rollback } from '../src/autofix.mjs';
+import { audit, plan, gate } from '../src/audit.mjs';
+const [cmd,...args] = process.argv.slice(2);
+const help = 'KryptWeave 0.14.0 (experimental)\n  audit [directory] [--json] [--fail-on=high|medium|info|none]\n  fix [directory] --dry-run [--file=relative.js]\n  fix [directory] --apply --file=relative.js --expect=PREVIEW_ID\n  rollback [directory] --file=relative.js --expect=PREVIEW_ID\n  verify [directory] [--json] [--fail-on=high|medium|info|none]\n  mcp [directory]\n  pq-status\n  menu [directory]\n  doctor\n  lab symmetric|password|pq|vault|bench\n  review [directory] [--output=NEW.json]\n  mcp-config [directory]\n  init [directory] [--profile=standard|strict|pq] [--apply]\n  policy [directory]\n  protect [directory] [--watch] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  watch [directory] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  compare [--json]\n  ai [directory]\n  install-global [--apply]\n  uninstall [--apply]\n  ci [directory]\n  integrate [directory] [--stack=auto|node|python|both] [--apply --expect=PREVIEW_ID]\n  release-verify ARTIFACT MANIFEST [TRUSTED-PUBLIC.pem SIGNATURE]\n  --version';
+try {
+  if (!cmd && process.stdin.isTTY && process.stdout.isTTY) { const {terminal}=await import('../src/terminal.mjs'); await terminal(); }
+  else if (!cmd || ['--help','-h','help'].includes(cmd)) console.log(help);
+  else if (cmd==='--version') console.log('0.14.0');
+  else if (['menu','doctor','lab','review','mcp-config'].includes(cmd)) {
+    const t=await import('../src/terminal.mjs');
+    if(cmd==='doctor'){if(args.length)throw Error('invalid arguments');console.log(JSON.stringify(t.doctor(),null,2));}
+    else if(cmd==='lab'){if(args.length!==1||!['symmetric','password','pq','vault','bench'].includes(args[0]))throw Error('invalid lab');const {lab}=await import('../src/lab.mjs');const result=await lab(args[0]);console.log(JSON.stringify(result,null,2));if(result.available===false)process.exitCode=2;}
+    else if(cmd==='review'){
+      const dirs=args.filter(a=>!a.startsWith('-')),flags=args.filter(a=>a.startsWith('-'));
+      if(dirs.length>1||flags.length>1||flags.some(a=>!/^--output=.+$/.test(a)))throw Error('invalid review arguments');
+      const result=t.review(dirs[0]??'.');if(flags.length)t.writeReport(flags[0].slice(9),result);console.log(JSON.stringify(result,null,2));if(!result.gate)process.exitCode=2;
+    } else {if(args.length>1||args.some(a=>a.startsWith('-')))throw Error('invalid arguments');if(cmd==='menu')await t.terminal(args[0]??'.');else console.log(JSON.stringify(t.mcpConfig(args[0]??'.'),null,2));}
+  }
+  else if(cmd==='watch'||cmd==='protect'&&args.includes('--watch')) {
+    const dirs=args.filter(a=>!a.startsWith('-')),flags=args.filter(a=>a.startsWith('-'));
+    if(dirs.length>1||flags.some(a=>!(['--json','--stop-on-fail'].includes(a)||cmd==='protect'&&a==='--watch'||/^--(interval|cycles)=[1-9][0-9]{0,4}$/.test(a)))||new Set(flags.map(a=>a.split('=')[0])).size!==flags.length)throw Error('invalid watch arguments; see --help');
+    const {interruptibleWatch,formatWatch}=await import('../src/watch.mjs');
+    const result=await interruptibleWatch(dirs[0]??'.',{interval:Number(flags.find(a=>a.startsWith('--interval='))?.slice(11)??3),cycles:Number(flags.find(a=>a.startsWith('--cycles='))?.slice(9)??0),stopOnFail:flags.includes('--stop-on-fail'),emit:e=>console.log(flags.includes('--json')?JSON.stringify(e):formatWatch(e))});
+    process.exitCode=result.stopped?130:result.exitCode;
+  }
+  else if(cmd==='compare') {
+    if(args.length>1||args.some(a=>a!=='--json'))throw Error('invalid compare arguments');
+    const {compare,formatCompare}=await import('../src/compare.mjs');const result=compare();console.log(args.includes('--json')?JSON.stringify(result,null,2):formatCompare(result));
+  }
+  else if(['install-global','uninstall'].includes(cmd)) {
+    if(args.length>1||args.some(a=>a!=='--apply'))throw Error('invalid launcher arguments');
+    const {launcher}=await import('../src/launcher.mjs');console.log(JSON.stringify(launcher(cmd==='install-global'?'install':'uninstall',{apply:args.includes('--apply')}),null,2));
+  }
+  else if(cmd==='integrate') {
+    const dirs=args.filter(a=>!a.startsWith('-')),flags=args.filter(a=>a.startsWith('-'));
+    if(dirs.length>1||flags.some(a=>!(a==='--apply'||/^--stack=(auto|node|python|both)$/.test(a)||/^--expect=[a-f0-9]{64}$/.test(a)))||new Set(flags.map(a=>a.split('=')[0])).size!==flags.length)throw Error('invalid integration arguments');
+    const {integration}=await import('../src/integration.mjs');
+    console.log(JSON.stringify(integration(dirs[0]??'.',{stack:flags.find(a=>a.startsWith('--stack='))?.slice(8)??'auto',apply:flags.includes('--apply'),expect:flags.find(a=>a.startsWith('--expect='))?.slice(9)}),null,2));
+  }
+  else if(cmd==='ai') {
+    if(args.length>1||args.some(a=>a.startsWith('-')))throw Error('invalid AI arguments');
+    const {aiConfig}=await import('../src/ai.mjs');console.log(JSON.stringify(aiConfig(args[0]??'.'),null,2));
+  }
+  else if (['init','policy','protect','ci'].includes(cmd)) {
+    const p=await import('../src/project.mjs');
+    const dirs=args.filter(a=>!a.startsWith('-')),flags=args.filter(a=>a.startsWith('-'));
+    if(dirs.length>1||flags.some(a=>cmd!=='init'||!(a==='--apply'||/^--profile=(standard|strict|pq)$/.test(a)))||new Set(flags.map(a=>a.split('=')[0])).size!==flags.length)throw Error('invalid arguments; see --help');
+    const dir=dirs[0]??'.';
+    const result=cmd==='init'?p.initProject(dir,{profile:flags.find(a=>a.startsWith('--profile='))?.slice(10)??'standard',apply:flags.includes('--apply')}):cmd==='policy'?p.readPolicy(dir):cmd==='ci'?p.ciConfig(dir):p.protect(dir);
+    console.log(JSON.stringify(result,null,2));if(cmd==='protect'&&!result.gate)process.exitCode=2;
+  }
+  else if(cmd==='release-verify'){if(![2,4].includes(args.length))throw Error('release-verify requires artifact and manifest, plus optional trusted public key and signature');const {verifyArtifact}=await import('../src/release.mjs');console.log(JSON.stringify(verifyArtifact(args[0],args[1],args.length===4?{publicKey:args[2],signature:args[3]}:{}),null,2));}
+  else if (cmd==='pq-status') {
+    if(args.length) throw Error('invalid arguments; see --help');
+    const {pqStatus}=await import('../src/pq.mjs'); const status=pqStatus();
+    console.log(JSON.stringify(status,null,2)); if(!status.available) process.exitCode=2;
+  }
+  else if (['audit','verify','fix','rollback','mcp'].includes(cmd)) {
+    const dirs=args.filter(a=>!a.startsWith('-'));
+    const flags=args.filter(a=>a.startsWith('-'));
+    const scanning=cmd==='audit'||cmd==='verify';
+    const allowed = scanning ? a=>a==='--json'||/^--fail-on=(high|medium|info|none)$/.test(a) : cmd==='fix'||cmd==='rollback' ? a=>/^--file=.+$/.test(a)||/^--expect=[a-f0-9]{64}$/.test(a)||cmd==='fix'&&['--dry-run','--apply'].includes(a) : ()=>false;
+    const invalid=()=>{throw Error('invalid arguments; see --help');};
+    if(dirs.length>1||flags.some(a=>!allowed(a))||new Set(flags.map(a=>a.split('=')[0])).size!==flags.length) invalid();
+    const dir=dirs[0]??'.', file=flags.find(a=>a.startsWith('--file='))?.slice(7), expect=flags.find(a=>a.startsWith('--expect='))?.slice(9);
+    if(cmd==='fix') {
+      const dry=flags.includes('--dry-run'), write=flags.includes('--apply');
+      if(dry===write||dry&&expect||write&&(!file||!expect)) invalid();
+      console.log(JSON.stringify(dry?(file?preview(dir,file):plan(audit(dir))):apply(dir,file,expect),null,2));
+    } else if(cmd==='rollback') {
+      if(!file||!expect) invalid();
+      console.log(JSON.stringify(rollback(dir,file,expect),null,2));
+    } else if (cmd==='mcp') { const {serve}=await import('../src/mcp.mjs'); serve(dir); }
+    else {
+      const report=audit(dir);
+
+        if (flags.includes('--json')) console.log(JSON.stringify(report,null,2));
+        else {
+          console.log(`KRYPTWEAVE / CRYPTO AUDIT\nFiles: ${report.stats.files} | High: ${report.counts.high} | Medium: ${report.counts.medium} | Info: ${report.counts.info} | Skipped: ${report.stats.skipped}`);
+          for (const f of report.findings) console.log(`[${f.severity.toUpperCase()}] ${f.id} ${JSON.stringify(f.file)}:${f.line} — ${f.title}`);
+          console.log(`Finding path hints: source ${report.scopeCounts.source} | test ${report.scopeCounts.test} | example ${report.scopeCounts.example} (all included in gate)`);
+          console.log(`Analysis: AST ${report.stats.astFiles} | Line ${report.stats.heuristicFiles} | Parse errors ${report.stats.parseErrors} | Frameworks: ${report.project.frameworks.join(', ')||'unknown'}`);
+          console.log('Heuristic findings, not verified vulnerabilities. No files changed.'+(report.stats.truncated?' Scan incomplete.':''));
+        }
+        const threshold=flags.find(a=>a.startsWith('--fail-on='))?.split('=')[1]??(cmd==='verify'?'high':'none');
+        if (!gate(report,threshold)) process.exitCode=2;
+    }
+  } else throw Error('unknown command; see --help');
+} catch (e) { console.error('KryptWeave: '+(e?.code==='ENOENT'?'project directory not found; use a real directory or .':e?.code==='EACCES'||e?.code==='EPERM'?'permission denied; check directory access':e?.code?'filesystem operation failed':e.message)); process.exitCode=1; }

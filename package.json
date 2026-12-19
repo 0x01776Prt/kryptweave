@@ -1,0 +1,61 @@
+{
+  "name": "kryptweave",
+  "version": "0.14.0",
+  "description": "Terminal-first experimental cryptography SDK, crypto policy and AI-assisted development tools",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./web": {
+      "types": "./src/web.d.ts",
+      "import": "./src/web.mjs"
+    }
+  },
+  "bin": {
+    "kryptweave": "./bin/kryptweave.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "docs",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.mjs",
+    "audit:demo": "node bin/kryptweave.mjs audit fixtures/demo",
+    "bench": "node examples/bench.mjs",
+    "autofix:demo": "node examples/autofix-demo.mjs",
+    "pq:demo": "node examples/pq-demo.mjs",
+    "pq:bench": "node examples/pq-bench.mjs",
+    "test:pq": "node bin/kryptweave.mjs pq-status && node --test test/pq.test.mjs",
+    "vault:demo": "node examples/vault-demo.mjs",
+    "test:vault": "node --test test/vault.test.mjs",
+    "test:web": "node --test test/web.test.mjs",
+    "test:interop": "python3 tools/interop.py",
+    "test:hardening": "node --test test/hardening.test.mjs",
+    "release:check": "node tools/release-check.mjs",
+    "sbom": "npm sbom --package-lock-only --sbom-format=cyclonedx",
+    "setup": "node tools/setup.mjs",
+    "terminal": "node bin/kryptweave.mjs menu",
+    "test:terminal": "node --test test/terminal.test.mjs",
+    "test:continuous": "node --test test/continuous.test.mjs",
+    "test:integration": "node --test test/integration.test.mjs",
+    "integration:demo": "node tools/integration-demo.mjs",
+    "release:artifact": "node tools/release-artifact.mjs",
+    "test:release": "node --test test/release.test.mjs",
+    "release:package": "node tools/package-check.mjs"
+  },
+  "dependencies": {
+    "typescript": "5.8.3"
+  },
+  "license": "MIT"
+}

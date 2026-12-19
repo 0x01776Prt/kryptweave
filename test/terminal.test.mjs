@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {terminal,review,writeReport,mcpConfig,project} from '../src/terminal.mjs';
+import {lab} from '../src/lab.mjs';
+import {preview} from '../src/autofix.mjs';
+import {pqStatus} from '../src/pq.mjs';
+const root=fileURLToPath(new URL('..',import.meta.url)),cli=path.join(root,'bin/kryptweave.mjs');
+const unsafe="import { Agent } from 'node:https';\nconst agent = new Agent({rejectUnauthorized: false});\n";
+function fixture(t){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'kw-terminal-'));const file=path.join(dir,'agent.mjs');fs.writeFileSync(file,unsafe);t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));return {dir,file};}
+function run(...args){return spawnSync(process.execPath,[cli,...args],{cwd:root,encoding:'utf8',timeout:20000});}
+async function menu(dir,answers){let i=0;const output=[];await terminal(dir,{ask:async()=>{if(i>=answers.length)throw Error('Unexpected prompt');return answers[i++];},print:s=>output.push(s)});assert.equal(i,answers.length);return output.join('\n');}
+test('terminal audit, inventory, MCP config and project switch are read-only',async t=>{const a=fixture(t),b=fixture(t);const out=await menu(a.dir,['2','3','10','1',b.dir,'13','0']);assert.match(out,/KW010/);assert.match(out,/mcpServers/);assert.match(out,/terminal-only/);assert.match(out,/KW006|inventory/);assert.ok(out.includes(b.dir));assert.equal(fs.readFileSync(a.file,'utf8'),unsafe);assert.equal(fs.readFileSync(b.file,'utf8'),unsafe);assert.equal(mcpConfig(a.dir).mcpServers.kryptweave.args[2],fs.realpathSync(a.dir));});
+test('interactive write requires exact approval, then rollback restores bytes',async t=>{const a=fixture(t),p=preview(a.dir,'agent.mjs');await menu(a.dir,['4','agent.mjs','no','0']);assert.equal(fs.readFileSync(a.file,'utf8'),unsafe);await menu(a.dir,['4','agent.mjs','APPLY TLS FIX','0']);assert.match(fs.readFileSync(a.file,'utf8'),/rejectUnauthorized: true/);await menu(a.dir,['5','agent.mjs',p.id,'no','0']);assert.match(fs.readFileSync(a.file,'utf8'),/rejectUnauthorized: true/);await menu(a.dir,['5','agent.mjs',p.id,'RESTORE UNSAFE TLS','0']);assert.equal(fs.readFileSync(a.file,'utf8'),unsafe);});
+test('review export is exclusive and gate returns failure for fixture',t=>{const a=fixture(t),file=path.join(a.dir,'report.json');const r=run('review',a.dir,`--output=${file}`);assert.equal(r.status,2,r.stderr);assert.equal(JSON.parse(r.stdout).gate,false);assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),JSON.parse(r.stdout));assert.throws(()=>writeReport(file,review(a.dir)),/EEXIST/);assert.equal(run('review',a.dir,`--output=${file}`).status,1);assert.equal(fs.readFileSync(a.file,'utf8'),unsafe);});
+test('terminal labs are real synthetic operations, unavailable PQ is explicit',async()=>{for(const k of ['symmetric','password','pq','vault','bench']){const d=await lab(k);if(k==='pq'&&!pqStatus().available)assert.equal(d.available,false);else if(k==='bench'){assert.equal(d.inputBytes,4096);assert.equal(d.results.length,pqStatus().available?7:3);assert.ok(d.results.every(x=>x.opsPerSecond>0));}else assert.ok(d.checks.length>=2);assert.ok(!Object.hasOwn(d,'privateKey'));}await assert.rejects(lab('unknown'));});
+test('CLI automation rejects interactive piped use, studio removed, doctor and MCP JSON work',t=>{const a=fixture(t);assert.equal(run('menu',a.dir).status,1);assert.equal(run('studio',a.dir).status,1);assert.equal(JSON.parse(run('doctor').stdout).interface,'terminal-only');assert.equal(JSON.parse(run('mcp-config',a.dir).stdout).mcpServers.kryptweave.args[2],fs.realpathSync(a.dir));assert.throws(()=>project(os.homedir()));assert.throws(()=>project(path.parse(a.dir).root));assert.equal(run('lab','pq').status,pqStatus().available?0:2);});
+test('installer dry-run profiles are read-only and noninteractive refuses implicit install',()=>{const setup=path.join(root,'tools/setup.mjs');for(const profile of ['core','full','python','go']){const r=spawnSync(process.execPath,[setup,`--profile=${profile}`,'--dry-run'],{cwd:root,encoding:'utf8',timeout:20000});assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/PLAN ONLY/);}for(const args of [[],['--profile=core'],['--profile=invalid','--yes']]){const r=spawnSync(process.execPath,[setup,...args],{cwd:root,encoding:'utf8',timeout:20000});assert.equal(r.status,2);}});
