@@ -20,3 +20,5 @@ Use `init` in preview mode by default. Do not create or modify a project policy 
 - Sentinel: use `sentinel` or read-only `sentinel_review` when a reviewed policy exists; use `inventory` or `crypto_inventory` for grouped algorithm-reference hints. Git path hints never suppress old findings. Review filenames before sharing SARIF or JSON. Do not infer security, deployment or quantum readiness from an inventory or gate.
 
 Autopilot is a staged onboarding planner. Its successful preview is not a passed security gate. Never apply a stage without the user's explicit approval of a current plan; never automate key or database changes through this workflow. Run application tests separately.
+
+Use `quantum_migration` or `kryptweave quantum` for a read-only review plan; a candidate CBOM is not a deployment inventory. Never infer quantum readiness or migrate keys/data automatically.

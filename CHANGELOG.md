@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 — Quantum Migration development candidate
+
+- Add read-only prioritized migration plans, allowlisted AST algorithm hints and CycloneDX 1.6 candidate CBOM export.
+- Keep ambiguous family references in the plan rather than inventing exact deployed assets.
+- Add terminal options 28–29 and a read-only MCP migration tool. No cryptographic wire or key changes.
+
 ## 0.16.0 — Autopilot development candidate
 
 - Add a terminal-first staged onboarding plan combining project discovery, audit, policy status and integration helpers.

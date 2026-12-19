@@ -2,8 +2,9 @@ import fs from 'node:fs';
 import { audit, plan } from './audit.mjs';
 import { rules } from './rules.mjs';
 import { sentinel, cryptoInventory } from './sentinel.mjs';
-const names = ['audit_crypto','generate_migration','list_crypto_rules','sentinel_review','crypto_inventory'];
-const descriptions = ['Read-only heuristic audit of configured local project.','Read-only migration recommendations for configured project; never writes files.','List static crypto audit rules.','Read-only full-project heuristic policy review; requires a project policy.','Read-only inventory of detected cryptographic algorithm families.'];
+import {quantumPlan} from './quantum.mjs';
+const names = ['audit_crypto','generate_migration','list_crypto_rules','sentinel_review','crypto_inventory','quantum_migration'];
+const descriptions = ['Read-only heuristic audit of configured local project.','Read-only migration recommendations for configured project; never writes files.','List static crypto audit rules.','Read-only full-project heuristic policy review; requires a project policy.','Read-only inventory of detected cryptographic algorithm families.','Read-only quantum migration review plan, not a readiness assessment.'];
 const tools = names.map((name,i)=>({name,description:descriptions[i],inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}}));
 export function serve(directory) {
   const root=fs.realpathSync(directory);
@@ -20,7 +21,7 @@ export function serve(directory) {
     if (r.method==='initialize') {
       if (initialized || typeof r.params?.protocolVersion!=='string') return fail(-32602,'Invalid initialization');
       initialized=true;
-      return ok({protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'kryptweave',version:'0.16.0'}});
+      return ok({protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'kryptweave',version:'0.17.0'}});
     }
     if (r.method==='ping') return ok({});
     if (!ready) return fail(-32000,'Initialize first');
@@ -29,7 +30,7 @@ export function serve(directory) {
     const name=r.params?.name, args=r.params?.arguments??{};
     if (!names.includes(name) || !args || typeof args!=='object' || Array.isArray(args) || Object.keys(args).length) return fail(-32602,'Unknown tool or invalid arguments');
     try {
-      const result=name==='list_crypto_rules'?rules.map(({pattern,...rest})=>rest):name==='audit_crypto'?audit(root):name==='sentinel_review'?sentinel(root):name==='crypto_inventory'?cryptoInventory(root):plan(audit(root));
+      const result=name==='list_crypto_rules'?rules.map(({pattern,...rest})=>rest):name==='audit_crypto'?audit(root):name==='sentinel_review'?sentinel(root):name==='crypto_inventory'?cryptoInventory(root):name==='quantum_migration'?quantumPlan(root):plan(audit(root));
       return ok({content:[{type:'text',text:JSON.stringify(result)}]});
     } catch { return ok({isError:true,content:[{type:'text',text:'Local operation failed.'}]}); }
   }

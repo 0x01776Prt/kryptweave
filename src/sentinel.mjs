@@ -5,7 +5,7 @@ import {project, protect} from './project.mjs';
 import {rules} from './rules.mjs';
 
 const priorities={high:0,medium:1,info:2};
-const version='0.16.0';
+const version='0.17.0';
 const maxGitOutput=4*1024*1024;
 // Git context is optional and informational. Never restrict the audit to changed files.
 function git(root,args){
@@ -51,7 +51,7 @@ const inventoryProfiles=[
 export function cryptoInventory(directory){
   const report=audit(project(directory));
   const groups=inventoryProfiles.map(([id,family,category,review,guidance])=>{
-    const locations=report.findings.filter(f=>f.id===id).map(({file,line,column,analysis})=>({file,line,...(column?{column}:{}),analysis}));
+    const locations=report.findings.filter(f=>f.id===id).map(({file,line,column,analysis,algorithms})=>({file,line,...(column?{column}:{}),analysis,...(algorithms?{algorithms:[...algorithms]}:{})}));
     return {ruleId:id,family,category,review,guidance,matches:locations.length,locations};
   }).filter(g=>g.matches);
   return {schema:'kw-crypto-inventory-v1',completeWithinScanLimits:!report.stats.truncated&&report.stats.files>0,stats:report.stats,groups,note:'Heuristic source references, not deployed assets, distinct algorithm instances or a CycloneDX CBOM. Excluded paths and dynamic calls may be missed.'};
