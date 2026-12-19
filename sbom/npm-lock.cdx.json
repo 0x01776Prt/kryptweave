@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:48435678-ea95-43a7-904e-1d0f80fcd985",
+  "serialNumber": "urn:uuid:d6d455f0-4cdb-4f49-8f6f-5df892f06538",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-19T15:41:22.876Z",
+    "timestamp": "2026-12-19T16:22:34.668Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -19,13 +19,13 @@
       }
     ],
     "component": {
-      "bom-ref": "kryptweave@0.18.0",
+      "bom-ref": "kryptweave@0.19.0",
       "type": "library",
       "name": "kryptweave-v0.14",
-      "version": "0.18.0",
+      "version": "0.19.0",
       "scope": "required",
       "description": "Terminal-first experimental cryptography SDK, crypto policy and AI-assisted development tools",
-      "purl": "pkg:npm/kryptweave@0.18.0",
+      "purl": "pkg:npm/kryptweave@0.19.0",
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -83,7 +83,7 @@
   ],
   "dependencies": [
     {
-      "ref": "kryptweave@0.18.0",
+      "ref": "kryptweave@0.19.0",
       "dependsOn": [
         "typescript@5.8.3"
       ]
