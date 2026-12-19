@@ -20,7 +20,7 @@ export function serve(directory) {
     if (r.method==='initialize') {
       if (initialized || typeof r.params?.protocolVersion!=='string') return fail(-32602,'Invalid initialization');
       initialized=true;
-      return ok({protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'kryptweave',version:'0.15.0'}});
+      return ok({protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'kryptweave',version:'0.16.0'}});
     }
     if (r.method==='ping') return ok({});
     if (!ready) return fail(-32000,'Initialize first');

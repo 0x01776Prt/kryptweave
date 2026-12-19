@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0 — Autopilot development candidate
+
+- Add a terminal-first staged onboarding plan combining project discovery, audit, policy status and integration helpers.
+- Require a fresh plan ID for each separately approved write. No existing source, keys, database, dependency manifests or CI workflows are changed.
+- Preserve all existing cryptographic formats and experimental status.
+
 ## 0.15.0 — Sentinel development candidate
 
 - Full-project policy review with optional committed Git path hints (no suppression).
