@@ -32,3 +32,6 @@ For the first project review use `kryptweave check . --json` or the read-only MC
 Read `contract_status` before asserting cryptographic behavior. A declaration is not evidence. Only explicitly approved, reviewed synthetic adapter tests may execute; MCP never executes adapters. Do not suppress required claims or treat unsupported lifecycle checks as passing.
 
 VERITAS executes reviewed synthetic application adapters only with explicit user approval (`veritas DIRECTORY --adapter=RELATIVE.mjs --allow-exec`). No automatic discovery or MCP execution. A subprocess is not a sandbox. Never connect a production service, copy secrets, weaken contracts, or interpret synthetic tests as production assurance.
+
+### EVIDENCE (development)
+Use `evidence run` only for explicitly approved, reviewed synthetic adapters. Compare receipts with `evidence compare` and check source drift with `evidence status`; never treat an unsigned receipt as independent proof or bypass an incompatible/blocked gate. See `docs/EVIDENCE.md`.

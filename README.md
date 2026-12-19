@@ -36,6 +36,14 @@ The Evolution release and its verification counts below remain pinned to v0.20.0
 
 The first command gives policy/coverage blockers, prioritized findings and next actions. The second actually probes the local MCP server and prints a project-scoped Claude Code registration command and generic stdio configuration. Nothing is installed into your assistant or edited automatically. Missing policy never counts as a pass. Read the [Agent Ready guide](docs/AGENT-READY.md) for exit codes, privacy and limitations. This development feature is not part of the downloadable Evolution release.
 
+## EVIDENCE — regression receipts (v0.24 development candidate)
+
+```sh
+node tools/evidence-demo.mjs
+```
+
+Capture a native Node Crypto synthetic baseline and a deliberately broken candidate in separate Git revisions, then compare their cryptographic contract results. The `evidence run`, `compare`, `inspect` and `status` commands bind explicit VERITAS runs to bounded Git-visible source snapshots and selected engine digests. Receipts are unsigned, local and scoped to trusted synthetic adapters; they are not security attestations. See [EVIDENCE](docs/EVIDENCE.md) for the workflow, exit codes and limitations. No target execution through MCP.
+
 ## VERITAS — application behavior (v0.23 development candidate)
 
 ```sh

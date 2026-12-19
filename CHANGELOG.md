@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.0 — EVIDENCE development candidate
+
+- Capture explicit VERITAS runs in exclusive local checksum receipts with before/after bounded Git-visible source snapshots and a selected engine digest.
+- Compare compatible receipts and block verified-to-nonverified regressions; report stale source without running code. Unsigned, trusted synthetic evidence only.
+
 ## 0.23.0 — VERITAS development candidate
 
 - Explicit trusted asynchronous synthetic application adapters in fresh subprocesses; bounded calls, output and time; no automatic code execution or OS sandbox.

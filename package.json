@@ -1,6 +1,6 @@
 {
   "name": "kryptweave",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "description": "Terminal-first experimental cryptography SDK, crypto policy and AI-assisted development tools",
   "private": true,
   "type": "module",

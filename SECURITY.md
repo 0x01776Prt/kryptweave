@@ -97,3 +97,6 @@ Contracts contain fixed requirement IDs, not executable commands, module paths o
 ## VERITAS v0.23
 
 The explicit synthetic adapter runner executes trusted local JavaScript with OS user privileges. Child processes, limited inherited environment, temporary working directories, input/output limits and direct-child timeouts are not a sandbox, network restriction or descendant process containment. Imported code and adapters can lie or access other resources. Never execute unreviewed code or provide production configuration. The runner only checks declared synthetic cases, selected flat record artifacts and observable lifecycle behavior, not complete persistence, authentication, real key provenance or production security. Reports are unsigned and entry digests do not cover transitive code.
+
+### EVIDENCE receipts (v0.24 development)
+Unsigned local checksums are not attestations. Git-visible before/after snapshots exclude ignored dependencies, external state and transient modifications; trusted adapters can fabricate results and are not sandboxed. Do not accept these receipts as production deployment authorization or proof of origin.

@@ -19,13 +19,13 @@
       }
     ],
     "component": {
-      "bom-ref": "kryptweave@0.23.0",
+      "bom-ref": "kryptweave@0.24.0",
       "type": "library",
       "name": "kryptweave-v0.14",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "scope": "required",
       "description": "Terminal-first experimental cryptography SDK, crypto policy and AI-assisted development tools",
-      "purl": "pkg:npm/kryptweave@0.23.0",
+      "purl": "pkg:npm/kryptweave@0.24.0",
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -83,7 +83,7 @@
   ],
   "dependencies": [
     {
-      "ref": "kryptweave@0.23.0",
+      "ref": "kryptweave@0.24.0",
       "dependsOn": [
         "typescript@5.8.3"
       ]
