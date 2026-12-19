@@ -1,84 +1,44 @@
 <div align="center">
 
-<img src=".github/assets/kryptweave-evolution.svg" alt="KryptWeave / Evolution — Cryptographic infrastructure for AI-assisted development" width="100%" />
+<img src=".github/assets/kryptweave-sovereign.svg" alt="KryptWeave / Sovereign — monochrome interrupted broadcast, cryptographic assurance" width="100%" />
 
-# KRYPTWEAVE / EVOLUTION
+# KRYPTWEAVE / SOVEREIGN
 
-**The AI writes the code. The developer owns the consequences.**
+**Don't ask an AI whether the encryption is secure. Make the application prove its behavior.**
 
-Terminal-first cryptographic infrastructure for AI-assisted development.
-Local SDKs · source intelligence · policy gates · post-quantum migration · key lifecycle · read-only MCP.
+Local-first cryptographic assurance infrastructure for AI-assisted development.
+Source intelligence · executable contracts · behavior verification · regression evidence · controlled failure testing · PQ migration rehearsals.
 
-[![Evolution](https://img.shields.io/badge/EVOLUTION-v0.20.0-9CFF57?style=for-the-badge&labelColor=101810)](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.20.0)
-[![License](https://img.shields.io/badge/LICENSE-MIT-E0E7DD?style=for-the-badge&labelColor=101810)](LICENSE)
-[![Status](https://img.shields.io/badge/STATUS-EXPERIMENTAL-FFCB7B?style=for-the-badge&labelColor=101810)](SECURITY.md)
+[![Sovereign](https://img.shields.io/badge/SOVEREIGN-v0.30.0-white?style=for-the-badge&labelColor=000000)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/LICENSE-MIT-white?style=for-the-badge&labelColor=000000)](LICENSE)
+[![Status](https://img.shields.io/badge/STATUS-EXPERIMENTAL-white?style=for-the-badge&labelColor=000000)](SECURITY.md)
 
 [![CI](https://github.com/0x01776Prt/kryptweave/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0x01776Prt/kryptweave/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/Node.js-22%2B-3D6147?labelColor=101810)](#installation)
-[![Platforms](https://img.shields.io/badge/CLI-macOS%20%2F%20Linux-3D6147?labelColor=101810)](#installation)
-[![MCP](https://img.shields.io/badge/MCP-6%20read--only%20tools-3D6147?labelColor=101810)](#mcp-protocol-surface)
+[![Node](https://img.shields.io/badge/Node.js-22%2B%20%7C%2024%20for%20PQ-404040?labelColor=151515)](#installation)
+[![Platforms](https://img.shields.io/badge/CLI-macOS%20%2F%20Linux-404040?labelColor=151515)](#installation)
+[![MCP](https://img.shields.io/badge/MCP-10%20read--only%20tools-404040?labelColor=151515)](#mcp-protocol-surface)
 
-[**Download Evolution**](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.20.0) · [Quick start](#quick-start) · [Architecture](#architecture) · [SDK](#cryptography-sdk) · [Security](SECURITY.md) · [Contribute](#contributing)
+[Quick start](#quick-start) · [Sovereign workflow](#sovereign-workflow) · [Use cases](#use-cases) · [Architecture](#architecture) · [SDK](#cryptography-sdk) · [Evidence](#measured-not-marketed) · [Releases](https://github.com/0x01776Prt/kryptweave/releases) · [Security](SECURITY.md)
 
 </div>
 
 > [!IMPORTANT]
-> **Experimental public preview — v0.20.0.** Not independently audited. Not production-ready. Use synthetic data only. Do not use real credentials, financial data, production keys or sensitive information. KryptWeave wraps established primitives and adds experimental formats and developer controls; passing tests does not establish cryptographic security.
-
-## Agent Ready / first project check (main, v0.21 development)
-
-The Evolution release and its verification counts below remain pinned to v0.20.0. The current development branch adds a shorter, read-only workflow for a reviewed local checkout with dependencies installed:
-
-```sh
-./kryptweave check /path/to/project
-./kryptweave agent-setup /path/to/project
-```
-
-The first command gives policy/coverage blockers, prioritized findings and next actions. The second actually probes the local MCP server and prints a project-scoped Claude Code registration command and generic stdio configuration. Nothing is installed into your assistant or edited automatically. Missing policy never counts as a pass. Read the [Agent Ready guide](docs/AGENT-READY.md) for exit codes, privacy and limitations. This development feature is not part of the downloadable Evolution release.
-
-## EVIDENCE — regression receipts (v0.24 development candidate)
-
-```sh
-node tools/evidence-demo.mjs
-```
-
-Capture a native Node Crypto synthetic baseline and a deliberately broken candidate in separate Git revisions, then compare their cryptographic contract results. The `evidence run`, `compare`, `inspect` and `status` commands bind explicit VERITAS runs to bounded Git-visible source snapshots and selected engine digests. Receipts are unsigned, local and scoped to trusted synthetic adapters; they are not security attestations. See [EVIDENCE](docs/EVIDENCE.md) for the workflow, exit codes and limitations. No target execution through MCP.
-
-## VERITAS — application behavior (v0.23 development candidate)
-
-```sh
-./kryptweave veritas-demo
-./kryptweave veritas-demo --defect=rotation # expected exit 2
-./kryptweave veritas /path/to/test-project --adapter=tests/adapter.mjs --allow-exec
-```
-
-The file-backed synthetic demonstration uses native Node Crypto, fresh processes, record artifact inspection and recovery in new temporary state. A reviewed, explicitly authorized adapter can connect existing test application functions without adopting the KryptWeave SDK. This executes trusted local code, **not an OS sandbox**. Never use production configuration, credentials or data. Read [VERITAS](docs/VERITAS.md) for the protocol, coverage, controls and limitations. Existing static `verify`, `protect` and MCP remain unchanged in scope.
-
-## Contract / evidence before confidence (main, v0.22 development)
-
-A declaration is not evidence. A passing static scan is not a passing application test. The new contract schema explicitly separates these concepts. Run a built-in synthetic demonstration against **native Node Crypto**, not the KryptWeave encryption SDK:
-
-```sh
-./kryptweave contract-demo
-./kryptweave contract-demo --omit-context # deliberate defect: expected exit 2
-./kryptweave contract /path/to/project --init # preview only
-```
-
-Create a contract explicitly with `--init --apply`; read it with `contract /path/to/project`. The latter never returns a verification pass just because a contract exists. An opt-in synchronous adapter API runs synthetic round-trip, wrong-key, wrong-context and sampled tamper tests in the caller's process. Lifecycle requirements remain unverified in the synchronous CONTRACT API; use the explicit VERITAS runner for its supported synthetic lifecycle scenarios. The [Contract guide](docs/CONTRACT.md) explains how to use existing encryption code, the adapter boundary, evidence scope and limitations. MCP `contract_status` only reads the declaration. No target code is executed by it. This is development work, not part of Evolution v0.20.0; existing release metrics below remain pinned.
+> **v0.30.0 experimental source preview.** Not independently audited. Not production-ready. Use synthetic data and reviewed local test adapters only. No real customer data, credentials, financial information or production keys. Separate worker processes and temporary copies are not OS sandboxes. Test receipts are unsigned and scoped; a passing gate is not a security certification. The GitHub Releases page is authoritative for published tags and artifacts.
 
 ## 00 / Read the source. Not the hype.
 
-| **141** | **14** | **31** | **6** | **4** |
+| **176 / 176** | **15 / 15** | **6 / 6** | **8 / 8** | **10** |
 | :---: | :---: | :---: | :---: | :---: |
-| Node test cases | Full release check groups | Terminal choices | Read-only MCP tools | Symmetric SDK runtimes |
+| Node tests passed on M3 | Local regression groups | Bundled defect variants detected | Native signature transition checks | Read-only MCP tools |
 
-These are implementation counts, not certification or claims that all 141 tests have passed on every runtime. See [verification evidence](#measured-not-marketed) for the actual results and skips.
+Local maintainer evidence: Node v24.24.0, OpenSSL 4.1.1, macOS arm64. Counts describe specific runs and bundled synthetic cases, not coverage of arbitrary applications. GitHub CI is a separate signal; the status badge tracks `main`. See [observed results](#measured-not-marketed) and [security boundaries](#what-this-project-deliberately-does-not-claim).
 
-> A green CI badge is evidence of a successful run. It is not a substitute for a threat model.
+**The algorithm may be secure. The application still has to prove its behavior.**
 
 <details>
 <summary><b>Technical index / expand navigation</b></summary>
 
+- [Sovereign workflow](#sovereign-workflow) / [Use cases](#use-cases) / [Engine reference](#sovereign-engine-reference) / [Evidence model](#evidence-model)
 - [Why I built KryptWeave](#why-i-built-kryptweave)
 - [What KryptWeave is](#what-kryptweave-is)
 - [Quick start](#quick-start) / [installation](#installation) / [terminal workspace](#terminal-workspace)
@@ -129,7 +89,7 @@ The other temptation is to turn post-quantum cryptography into a marketing compe
 
 ## What KryptWeave is
 
-KryptWeave combines a cryptographic SDK, a local source-code analyzer, a policy engine, a post-quantum laboratory and a guided application-integration toolkit in one terminal-first project.
+KryptWeave combines a cryptographic SDK, bounded source analysis, a policy engine and executable synthetic behavior verification in one terminal-first project. Sovereign adds regression receipts, controlled fault scenarios, explicit runtime observation and migration rehearsals. It complements native providers; adopting its encryption SDK is not a prerequisite for testing an application.
 
 | Component | What it does |
 | --- | --- |
@@ -149,32 +109,54 @@ KryptWeave combines a cryptographic SDK, a local source-code analyzer, a policy 
 | Persistent Vault | Explicit encrypted POSIX snapshot files and verified rotation/backup |
 | Crypto Firewall | Opt-in Node SDK runtime policy and role-bound keys |
 | Source Intelligence | Bounded constant aliases and password-hash handle hints |
-| Terminal Workspace | Interactive installation and 31 operational choices |
+| Agent Ready | Unified local check and MCP registration preview |
+| CONTRACT | Versioned declarative behavior requirements |
+| VERITAS | Explicit asynchronous synthetic application verification |
+| EVIDENCE | Unsigned source-bound test receipts and regression comparison |
+| IMMUNE | Explicit variant-aware synthetic failure campaigns |
+| SPECTRE | Opt-in native AES-GCM initialization observation and nonce-reuse rejection |
+| ATLAS | Static source-reference graph and separately imported runtime aggregates |
+| TWIN | Bounded Git-visible source copy and verification rehearsal |
+| EVOLVE | Read-only migration plan and native signature-transition rehearsal |
+| SOVEREIGN | Combined local policy, evidence and regression gate |
+| Terminal Workspace | Interactive installation and 34 operational choices |
 | Release Infrastructure | Regression checks, npm SBOM and artifact verification |
 
 No mandatory cloud account. No external AI API. No browser-based management interface. No telemetry service. The installer may download dependencies and toolchains from configured registries.
 
 ## Quick start
 
-Pin the published Evolution tag, inspect the checkout and install the selected profile. The terminal tooling does not need a browser, cloud account or AI API. Git and dependency downloads do require network access unless already cached.
+Inspect the source before running the installer. For Sovereign, use the v0.30.0 tag **once it is published** (consult [Releases](https://github.com/0x01776Prt/kryptweave/releases)). Alternatively inspect `main` and check that its version is 0.30.0. Git and dependency downloads require network access unless cached.
 
 ```sh
-git clone --branch v0.20.0 --depth 1 https://github.com/0x01776Prt/kryptweave.git
+git clone https://github.com/0x01776Prt/kryptweave.git
 cd kryptweave
-# Inspect the code, SECURITY.md and install.sh before executing.
-bash install.sh
+# If v0.30.0 is published, pin it:
+git switch --detach v0.30.0
+# Review SECURITY.md, the installer and source before executing.
+bash install.sh --profile=full --yes --no-menu
+./kryptweave --version
+npm run sovereign:demo
 ```
 
-Once the installer completes, enter `0` to leave the terminal menu. For a disposable, trusted synthetic project already on your machine:
+The full profile requires native ML-KEM and ML-DSA support, Python and Go. Use Node 24 with working native PQ support. If you are reviewing an unpublished v0.30.0 source checkout, do not run the tag checkout command until the tag exists. The historical v0.20.0 tag does not contain Sovereign.
+
+For a first read-only check on the deliberately unsafe bundled fixture:
 
 ```sh
-PROJECT=/absolute/path/to/synthetic-demo
-./kryptweave audit "$PROJECT" --fail-on=high
-./kryptweave autopilot "$PROJECT"
-./kryptweave quantum "$PROJECT"
+./kryptweave check fixtures/demo
+./kryptweave sovereign review fixtures/demo
+./kryptweave agent-setup fixtures/demo
 ```
 
-A failed audit can be the expected result on an unsafe fixture. The demo does not rewrite source or a database. For a policy workflow, review the preview before creating a new policy as described below.
+`check` should identify review blockers. `sovereign review` only generates a report and never asserts verified behavior. `agent-setup` probes the local MCP protocol and generates client configuration; it does not register with Claude or any other client automatically. To see a positive/negative behavior control:
+
+```sh
+./kryptweave contract-demo                  # expected exit 0
+./kryptweave contract-demo --omit-context   # expected exit 2
+```
+
+The second command deliberately fails. That is the point. Both run on synthetic data via native Node Crypto, not the KryptWeave encryption SDK.
 
 ## Installation
 
@@ -188,12 +170,12 @@ cd kryptweave
 bash install.sh
 ```
 
-For a fixed published version, use the [Evolution release archive](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.20.0) rather than the moving `main` branch. [Genesis v0.14.0](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.14.0) remains available for historical comparison. Verify the archive against a trusted checksum before extraction. The published manifest provides integrity checking, not publisher authentication.
+For a fixed published version, use the appropriate tag or asset on [GitHub Releases](https://github.com/0x01776Prt/kryptweave/releases). The historical [Evolution release archive](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.20.0) contains v0.20, not Sovereign. [Genesis v0.14.0](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.14.0) remains available for historical comparison. Verify the archive against a trusted checksum before extraction. The published manifest provides integrity checking, not publisher authentication.
 
 The installer detects the platform, checks runtime requirements, installs the selected dependencies and executes the corresponding regression checks. After successful installation, it opens the terminal workspace.
 
 ```text
-K R Y P T W E A V E  /  0.20.0
+K R Y P T W E A V E  /  0.30.0
 
 TERMINAL INSTALLER  •  EXPERIMENTAL
 
@@ -241,7 +223,7 @@ Or open a specific, trusted project directory:
 ```
 
 ```text
-K R Y P T W E A V E  /  0.20.0
+K R Y P T W E A V E  /  0.30.0
 TERMINAL WORKSPACE  •  EXPERIMENTAL
 
  01  Select project
@@ -275,6 +257,9 @@ TERMINAL WORKSPACE  •  EXPERIMENTAL
  29  Export candidate CBOM
  30  Persistent vault storage guide
  31  Runtime crypto policy guide
+ 32  Quick security check
+ 33  Agent setup / MCP probe
+ 34  Sovereign read-only review
  00  Exit
 ```
 
@@ -367,16 +352,16 @@ The watcher repeats bounded source scans in the foreground. It is not a runtime 
 ### 4. Connect your coding assistant
 
 ```sh
-./kryptweave ai /path/to/your/project
+./kryptweave agent-setup /path/to/your/project
 ```
 
-This prints a project-scoped MCP configuration and suggested agent instructions. Configure the compatible MCP client yourself and review its data handling separately.
+This probes local MCP initialization, tool discovery and a rule call, then prints a project-scoped MCP configuration and suggested agent instructions. Configure the compatible MCP client yourself and review its data handling separately.
 
 Suggested instruction for your coding agent:
 
 > Audit the project's cryptographic implementation using KryptWeave. Identify likely problems with file and line references, distinguish algorithm inventory from actual misuse, and propose a migration plan. Do not invent cryptographic protocols, change keys, modify databases or apply patches without explicit approval. Report uncertainties and run relevant tests.
 
-The MCP server is read-only. It exposes six tools scoped to the directory selected at startup; it is not an operating-system sandbox or a remote code execution service.
+The MCP server is read-only. It exposes ten tools scoped to the directory selected at startup; it is not an operating-system sandbox or a remote code execution service.
 
 ### MCP protocol surface
 
@@ -388,6 +373,10 @@ The MCP server is read-only. It exposes six tools scoped to the directory select
 | `sentinel_review` | Full-project policy review; existing valid policy required |
 | `crypto_inventory` | Algorithm-family inventory and source hints |
 | `quantum_migration` | Review-ordered migration plan, not quantum-readiness certification |
+| `security_check` | Prioritized source findings, coverage, policy blockers and next actions |
+| `contract_status` | Contract declaration status; no execution or verification |
+| `crypto_atlas` | Static crypto reference graph; no target execution |
+| `evolve_plan` | Read-only migration evidence requirements |
 
 Transport is local stdio with newline-delimited JSON-RPC 2.0. The implementation advertises MCP protocol version `2025-11-25`, requires initialization before tool calls, and rejects tool arguments that attempt to override the configured path. Compatibility with a particular agent must be tested separately. There are no key, vault, source-write, arbitrary-shell, or database tools. Read-only is a property of this tool surface, not a sandbox for hostile local filesystems.
 
@@ -409,7 +398,7 @@ Transport is local stdio with newline-delimited JSON-RPC 2.0. The implementation
 }
 ```
 
-Use `./kryptweave ai /absolute/path/to/synthetic-project` for the actual generated instructions. Client configuration conventions vary; a connected external AI assistant may process output outside the local machine. Review its data handling and never send sensitive paths or findings without authorization.
+Use `./kryptweave agent-setup /absolute/path/to/synthetic-project` for the actual generated instructions. Client configuration conventions vary; a connected external AI assistant may process output outside the local machine. Review its data handling and never send sensitive paths or findings without authorization.
 
 </details>
 
@@ -426,6 +415,282 @@ Examples of candidates include emails, phone numbers, identity fields, password 
 It does **not** connect to databases, read customer records, replace existing application code, generate production keys or activate a CI workflow automatically.
 
 See [application integration](docs/INTEGRATION.md).
+
+## Sovereign workflow
+
+The goal is not to replace OpenSSL, Node Crypto, libsodium, a production KMS or a general-purpose SAST platform. A provider implements cryptographic operations; a scanner identifies source patterns; a key manager governs key custody. Sovereign attempts a different, complementary job: make selected **application behaviors** executable, reviewable and comparable across source changes.
+
+```mermaid
+flowchart TD
+    A[Reviewed synthetic project] --> B[check and sovereign review]
+    B --> C[Reviewed policy and contract]
+    C --> D[Explicit trusted adapter]
+    D --> E[VERITAS baseline]
+    E --> F[Unsigned EVIDENCE receipt]
+    F --> G[Reviewed application change]
+    G --> H[VERITAS candidate]
+    H --> I[Compare receipts and current source]
+    I --> J{SOVEREIGN gate}
+    J -->|All required checks pass| K[Local gate passed]
+    J -->|Regression or incomplete evidence| L[Blocked]
+```
+
+### One realistic failure
+
+AES-GCM can be used with a valid 256-bit key and correct authentication tag while the surrounding application ignores the expected context. A round trip alone cannot distinguish that implementation from one which binds the intended tenant/record context as AAD. A subsequent change may preserve every ordinary functional test and still allow data to be opened under the wrong context.
+
+KryptWeave's bundled acceptance harness uses native Node Crypto in a disposable Git project, records a passing baseline, introduces a deliberately context-blind source revision, and observes a failing candidate. The gate rejects it even though the encryption provider and contract remain unchanged. This is a synthetic test of context binding, not proof of authorization.
+
+```json
+{
+  "baselineGate": true,
+  "twin": { "gate": true, "sourceStable": true, "twinStable": true },
+  "candidateGate": false,
+  "regressions": ["wrong_context_rejection"],
+  "comparisonGate": false,
+  "combinedGate": false,
+  "gate": true,
+  "productionVerified": false
+}
+```
+
+This is a selected excerpt from the recorded v0.30 local acceptance result (nested control reports omitted). The final `gate: true` is the **demonstration** passing its expectations, not the broken candidate passing a security gate.
+
+## Use cases
+
+These are intended uses in reviewed synthetic environments. No first-class adapter for a named commercial framework, live database or external KMS is implied. Build and review an explicit adapter for the behavior to be tested; unsupported claims remain unverified.
+
+| Use case | What to exercise | Current boundary |
+| --- | --- | --- |
+| AI-assisted SaaS development | Scan generated code, keep a contract fixed, compare before/after receipts | Agent reviews are read-only; execution separately authorized |
+| Multi-tenant e-commerce or CRM | Context binding, synthetic cross-principal record access, old/new record retrieval | No real authentication verification or production PII |
+| Backend encrypted persistence | Inspect declared file-backed synthetic artifacts for a plaintext canary | No automatic Prisma, PostgreSQL or SQLite introspection |
+| Password storage review | Detect candidate fast password hashes; review scrypt integration | No automatic migration of existing password records |
+| Key lifecycle rehearsal | Historical records after reported key-version change; restart and backup recovery | Synthetic file-backed adapter; version is not key custody attestation |
+| Crypto regression CI | Compare reviewed baseline/candidate and block drift | Protect the CI definition, baseline and adapter outside untrusted agent control |
+| Native Node Crypto project | Test existing provider through explicit adapter, no SDK switch | Built-in example uses AES-GCM; no general external-provider test matrix |
+| Nonce lifecycle | Observe repeated key/nonce pairs in one explicit SPECTRE observer | No cross-process history or global interception |
+| Post-quantum migration planning | Inventory candidates; rehearse version-routed RSA-PSS to ML-DSA signatures | No live TLS migration, wire interoperability or automatic production migration |
+| Security engineering education | Run known defects, inspect failed contracts and reproduce the outcome | Synthetic controls, not an independent benchmark or certification |
+| Security review and procurement research | Inspect code, documented limits, evidence and provider assumptions | No compliance, FIPS validation or regulatory approval claim |
+
+### For an application team
+
+A practical pilot is a small disposable Node service using existing native crypto. Use only synthetic data. Start with `round_trip`, `wrong_key_rejection`, `wrong_context_rejection`, and `tamper_rejection`; add lifecycle claims only when the adapter implements them. Preserve the same reviewed test harness between source revisions. Retain receipts outside the target repository. Treat an unsupported storage layout as an error, not a successful encryption-at-rest audit.
+
+### For a coding assistant
+
+Give the agent a local project-scoped MCP connection using `agent-setup`, then have it read `security_check`, `contract_status`, `crypto_atlas` and `evolve_plan`. It should propose changes, not edit policy to obtain a green result. A human reviews the adapter and approves local test execution. Run `evidence compare` after changes; if any previously verified claim loses verification, investigate it before considering deployment.
+
+## Sovereign engine reference
+
+| Engine | Input | Output | Execution / authority |
+| --- | --- | --- | --- |
+| Agent Ready | Project root | Prioritized checks / local MCP probe | Read-only, except local protocol subprocess |
+| CONTRACT | JSON declaration and explicit sync callbacks | `kw-contract-report-v1` | Synthetic caller-controlled adapter |
+| VERITAS | Contract + explicit `.mjs` adapter | `kw-veritas-report-v1` | Fresh worker per operation, opt-in |
+| EVIDENCE | Git-visible tree + VERITAS result | `kw-evidence-v1`, `kw-evidence-diff-v1` | Explicit execution; new receipt outside project |
+| IMMUNE | Variant-aware synthetic adapter | `kw-immune-v1` | Controlled variant campaign, opt-in |
+| SPECTRE | Explicit AES-GCM key and nonce buffers | `kw-spectre-v1` | Process-local observer, no global hooks |
+| ATLAS | Static project + optional aggregate report | Static references and unbound runtime aggregate | Read-only |
+| TWIN | Git-visible project + trusted adapter | Source/copy stability and behavior result | Private temporary copy, not sandbox |
+| EVOLVE | Source inventory / bundled signature fixture | Review plan / `kw-evolve-rehearsal-v1` | No automatic application migration |
+| SOVEREIGN | Current project, policy and compatible receipts | `kw-sovereign-gate-v1` | Local review gate; no deployment or edits |
+
+### CONTRACT — declare before you claim
+
+```sh
+./kryptweave contract /path/to/synthetic-project --init
+# Review the proposed declaration; create only when approved.
+./kryptweave contract /path/to/synthetic-project --init --apply
+./kryptweave contract /path/to/synthetic-project
+```
+
+Example declaration (`kryptweave.contract.json`):
+
+```json
+{
+  "schema": "kw-contract-v1",
+  "claims": [
+    "round_trip", "wrong_key_rejection", "wrong_context_rejection",
+    "tamper_rejection", "plaintext_persistence", "tenant_authorization",
+    "restart_recovery", "key_rotation", "backup_recovery"
+  ]
+}
+```
+
+The four core IDs are mandatory. Lifecycle IDs are optional. Strict literal JSON tokens, uniqueness, a 4096-byte cap and exclusive creation avoid ambiguous declarations and accidental overwrites. The SHA-256 identity is over the normalized declaration, not a signature. Synchronous CONTRACT tests the four core claims; VERITAS handles the supported lifecycle cases. Reading a declaration does not verify it.
+
+| Status | Meaning |
+| --- | --- |
+| `VERIFIED` | All specified synthetic cases for that claim passed |
+| `FAILED` | A contract violation was observed |
+| `UNVERIFIED` | Unsupported claim or unmet prerequisite; evidence insufficient |
+| `ERROR` | Operational error, malformed response or failed control |
+
+No unsupported check is silently treated as a success. Read [CONTRACT](docs/CONTRACT.md) for the API and positive/negative controls.
+
+### VERITAS — test behavior outside the SDK
+
+```sh
+./kryptweave veritas-demo
+./kryptweave veritas-demo --defect=rotation # expected exit 2
+./kryptweave veritas /path/to/synthetic-project --adapter=tests/adapter.mjs --allow-exec
+```
+
+An application supplies a reviewed `.mjs` adapter exporting `async function handle(request)`. The request includes `op`, `state`, `args`, and `variant`. The state directory is fresh for each claim. Each operation gets a new Node process; normal external runs use variant `none`. No credentials or live infrastructure may be connected. The adapter must explicitly return `null` for expected rejection, not translate arbitrary exceptions into successful security checks.
+
+| Operation | Inputs | Expected return |
+| --- | --- | --- |
+| `seal` | Canonical base64 bytes/key, context | Canonical base64 envelope |
+| `open` | Canonical base64 bytes/key, context | Plaintext base64 or null on expected rejection |
+| `put` | Synthetic tenant, record, value | Positive integer key version |
+| `get` | Synthetic tenant, record | Original string or null for expected denial/absence |
+| `rotate` | None | New positive integer version |
+| `backup` | Fresh absolute scratch destination | true on completion |
+| `restore` | Scratch source; fresh state destination | true on completion |
+
+| Claim | Observable test |
+| --- | --- |
+| `round_trip` | Random text, empty and binary data |
+| `wrong_key_rejection` | One bit-flipped synthetic key plus positive controls |
+| `wrong_context_rejection` | Distinct supplied context plus positive controls |
+| `tamper_rejection` | Up to three sampled envelope bit changes |
+| `plaintext_persistence` | Nonempty declared record artifacts; scan raw/base64/hex canary |
+| `tenant_authorization` | Synthetic distinct principals and same-record-ID isolation |
+| `restart_recovery` | Repeated retrieval in fresh workers |
+| `key_rotation` | Increased reported version; old/new values recoverable |
+| `backup_recovery` | Remove original synthetic state, restore into fresh state, retrieve |
+
+Execution limits: 5 seconds per direct child, 256 KiB stdout/stderr buffer, 100 calls and a 120-second scheduling budget per verification run. The records layout is flat regular single-link files under `state/records`, capped at 64 files, 256 KiB each and 1 MiB total. Environment inheritance is restricted, not a sandbox. Descendant processes can outlive a worker. No test establishes application-wide isolation, complete absence of plaintext or actual KMS key-material rotation. See [VERITAS protocol](docs/VERITAS.md) and the [bundled adapter](src/veritas-demo-app.mjs).
+
+### EVIDENCE — bind observations to reviewed inputs
+
+```sh
+node tools/evidence-demo.mjs
+```
+
+For a dedicated committed synthetic test project with a valid policy, reviewed contract and adapter, choose an existing receipt directory **outside** the project. Create a new baseline; make a reviewed application change without changing the contract or test harness; then capture a new candidate:
+
+```sh
+P=/absolute/path/to/synthetic-project
+R=/absolute/path/to/receipt-directory
+./kryptweave evidence run "$P" --adapter=tests/adapter.mjs --allow-exec --output="$R/baseline.json"
+# Make reviewed application changes; do not change policy, contract or test harness.
+./kryptweave evidence run "$P" --adapter=tests/adapter.mjs --allow-exec --output="$R/candidate.json"
+./kryptweave evidence inspect "$R/candidate.json"
+./kryptweave evidence compare "$R/baseline.json" "$R/candidate.json"
+./kryptweave evidence status "$P" "$R/candidate.json"
+./kryptweave sovereign gate "$P" "$R/baseline.json" "$R/candidate.json"
+```
+
+Receipt files are created exclusively. A failed test can produce a receipt; do not discard it simply because the gate is false. Exit 0 means the applicable check passed (or a read-only report was generated); 1 means an invalid request/operational failure; 2 means a required gate was blocked. Read each command's contract rather than treating all CLI exit-0 results as verified security.
+
+## Evidence model
+
+The Git-visible worktree fingerprint hashes the concatenation of JSON lines, in sorted path order. Each line is the compact JSON array of relative filename, executable-mode boolean and SHA-256 digest of the raw bytes, followed by LF:
+
+$$
+D_{tree}=\operatorname{SHA256}\left(\mathop{\Vert}_{i=1}^{n}(\operatorname{JSON}([p_i,m_i,\operatorname{SHA256}(F_i)])\Vert\text{LF})\right)
+$$
+
+The commit identity is stored separately: a dirty checkout is not mislabeled as the committed tree. Bounds are 4096 files, 8 MiB per file, 64 MiB aggregate. The receipt also carries the canonical contract digest, adapter entry digest and path, policy state/raw digest, selected engine digest, runtime labels, before/after source observations and test outcomes. The selected engine covers `contract.mjs`, `veritas.mjs`, `veritas-worker.mjs` and `evidence.mjs`, not the complete toolchain. The receipt body checksum is SHA-256 of compact JSON; an attacker who can rewrite the receipt can recompute it.
+
+A comparison requires matching scope, engine/version, contract, adapter entry, runtime and policy identity, stable observations and passing baseline/candidate results. A transition from VERIFIED to any other status is a regression. Source changes are allowed across runs; in-run snapshot drift blocks. The combined gate additionally requires current static policy success, matching valid Git-visible policy identities and current evidence matching the observed project. Older v0.24 receipts remain inspectable but cannot serve as comparable v0.30 baselines.
+
+The receipt excludes ignored files, external dependencies, complete environment and transient modifications. Imported adapter code can change without changing the entry digest. Store baseline, contract and test harness in a separately reviewed trust boundary. A digest does not prove origin, time, independence, freshness or absence of malicious fabrication. See [EVIDENCE](docs/EVIDENCE.md).
+
+### IMMUNE — test the tests
+
+```sh
+./kryptweave immune demo --only=context
+./kryptweave immune demo
+./kryptweave immune /path/to/synthetic-project --adapter=tests/adapter.mjs --allow-exec --only=rotation
+```
+
+| Variant | Expected violated claim |
+| --- | --- |
+| `context` | `wrong_context_rejection` |
+| `plaintext` | `plaintext_persistence` |
+| `tenant` | `tenant_authorization` |
+| `rotation` | `key_rotation` |
+| `backup` | `backup_recovery` |
+| `volatile` | `restart_recovery` (may also violate other lifecycle claims) |
+
+The normal baseline must pass. A variant receives detection credit only when the targeted claim is actually FAILED and comparison conditions are met. Errors, missing claims, mismatched digests or an invalid baseline are inconclusive, not detections. An adapter ignoring the variant will not receive detection credit. These are explicit adapter-defined defects; IMMUNE does not automatically mutate arbitrary code, perform side-channel tests or alter real keys.
+
+### SPECTRE — observe native AES-GCM initialization
+
+The API deliberately wraps a narrow native provider boundary. For a reviewed synthetic fixture installed with a local KryptWeave dev dependency:
+
+```js
+import { createSpectre } from 'kryptweave/spectre';
+import { randomBytes } from 'node:crypto';
+const observer = createSpectre({ maxOperations: 10000 });
+const key = randomBytes(32);
+try {
+  const nonce = randomBytes(12);
+  const c = observer.createCipher(key, nonce);
+  const ciphertext = Buffer.concat([c.update('synthetic'), c.final()]);
+  const tag = c.getAuthTag();
+  const d = observer.createDecipher(key, nonce);
+  d.setAuthTag(tag);
+  const opened = Buffer.concat([d.update(ciphertext), d.final()]);
+  opened.fill(0);
+  console.log(observer.report());
+} finally {
+  key.fill(0);
+  observer.close();
+}
+```
+
+The observer indexes repeated encryption initialization using a private ephemeral HMAC-SHA256 token over a fixed domain separator, 32-byte key and 12-byte nonce. Repeated pair initialization is blocked by default. Decryption is not counted as nonce reuse. AES-GCM tag length is 16 bytes. No raw key, nonce, plaintext or lookup token is returned in reports. The caller remains responsible for AAD, nonce generation and authenticated completion. The maximum valid-input initialization budget is 100,000 per observer; exhausted budget blocks. Buffer clearing is not a process memory-erasure guarantee. Cross-process history is absent.
+
+```sh
+./kryptweave spectre-demo
+./kryptweave spectre-demo --repeat # expected exit 2
+```
+
+### ATLAS — separate static references from observations
+
+```sh
+./kryptweave atlas fixtures/demo
+# Choose a fresh output path; shell redirection is caller-controlled.
+./kryptweave spectre-demo > /tmp/kw-spectre-example.json
+./kryptweave atlas fixtures/demo --runtime=/tmp/kw-spectre-example.json
+```
+
+ATLAS nodes represent source files and algorithm candidates/families; edges represent reference locations. Imported aggregate SPECTRE reports are validated but not authenticated or bound to the source. They cannot transform a static hint into a verified deployed call. No full call graph, network tracing or runtime CBOM standard compliance is claimed.
+
+### TWIN — rehearse a reviewed source copy
+
+```sh
+./kryptweave twin /path/to/synthetic-project --adapter=tests/adapter.mjs --allow-exec
+```
+
+TWIN copies bounded Git-visible regular files into a private temporary workspace, verifies byte and executable-mode integrity, runs VERITAS, checks original and copy stability, then cleans up. Ignored dependencies, Git metadata and external services are not copied. No packages are installed. Linked/oversized/incomplete source snapshots are refused. The copy is not a container, VM or permissions boundary. A trusted adapter can access host resources with the current user's permissions. Never execute untrusted code or point this at a real secret-bearing repository.
+
+### EVOLVE — rehearse migration, don't pretend to finish it
+
+```sh
+./kryptweave evolve plan fixtures/demo
+./kryptweave evolve demo
+```
+
+Migration groups require confirmed protocol and purpose, provider/peer compatibility, versioned format, historical verification/read, recovery/rollback and a reviewed test contract. The bundled native rehearsal uses ephemeral RSA-2048/PSS SHA-256 and ML-DSA-65 keys. It verifies historical and new signatures under explicit version routing, rejects modified messages and invalid versions, and checks that disabled legacy policy rejects old signatures. No silent fallback. A missing native provider reports UNVERIFIED and blocks the demo. This does not define an interoperable protocol, certify PQ readiness or perform a production migration.
+
+### SOVEREIGN — the combined gate
+
+```sh
+./kryptweave sovereign review fixtures/demo
+./kryptweave sovereign demo
+npm run sovereign:demo
+```
+
+`review` reports static findings, declaration, reference graph and migration requirements; it always leaves behavior assurance unverified. `gate` consumes compatible passing baseline and candidate receipts, checks policy identity, current static policy and current source/engine/runtime match. A missing, ignored, invalid or changed policy blocks. IMMUNE, SPECTRE, TWIN and EVOLVE are separately executed controls; their reports are not mandatory inputs to this combined gate in v0.30.
+
+See [SOVEREIGN technical guide](docs/SOVEREIGN.md), [Agent Ready](docs/AGENT-READY.md), and [SECURITY.md](SECURITY.md). Existing static `verify` and `protect` remain static/policy operations, not behavior verification aliases.
+
 
 ## Cryptography SDK
 
@@ -884,6 +1149,36 @@ The rules operate on evidence and naming hints, not runtime facts. Mutable objec
 
 ## Measured, not marketed
 
+### Sovereign v0.30 maintainer verification
+
+Observed on the maintainer's Apple M3, Node v24.24.0, OpenSSL 4.1.1. These are local synthetic results, not third-party audit results or a claim about the subsequently merged commit's CI.
+
+| Verification | Observed result |
+| --- | ---: |
+| Node regression | 176 passed / 0 failed / 0 skipped |
+| Full release regression | 15/15 groups passed |
+| Bundled acceptance (also rerun standalone) | Gate true |
+| Baseline verification / TWIN source and copy stability | Pass / true / true |
+| Deliberately broken candidate / comparison / combined gate | Blocked / blocked / blocked |
+| Specific regression | `wrong_context_rejection` |
+| IMMUNE variant detection | 6/6 (250 worker calls across variants, baseline separate) |
+| SPECTRE normal / repeat case | Pass / blocked; one reuse observed and blocked |
+| EVOLVE native signature transition | 8/8 VERIFIED; RSA-PSS 256 bytes, ML-DSA-65 3309 bytes |
+| Native hybrid PQ demo | Round trip, wrong context and missing component rejection passed |
+| Cross-runtime `kws1` round trips / `kwp1` verification | 48 / 2 |
+| Bounded Go fuzzing | 241,755 executions; run passed |
+| npm dry-run package inventory | 72 files; private guard enabled |
+
+```sh
+npm run test:sovereign
+npm run sovereign:demo
+KW_PYTHON="$PWD/.venv-kw/bin/python" npm run release:check
+```
+
+The [recorded M3 acceptance JSON](.github/evidence/sovereign-v0.30-m3-acceptance.json) is the report extracted from the maintainer terminal transcript, with JSON whitespace normalized. It is unsigned and has no independent provenance.
+
+The deliberately failing candidate is part of the acceptance test. The outer acceptance gate is true **because** the invalid candidate is rejected. The recorded output includes `productionVerified: false`. These are observations on the maintainer's local source; the published tag, CI result and release archive must be checked separately. Six bundled defects are not a measured recall rate against independent security benchmarks. No external comparison or side-channel assessment is claimed.
+
 ### Evolution release and acceptance evidence
 
 | Evidence | Observed result | Scope |
@@ -952,7 +1247,7 @@ Apple M3, macOS arm64, Node v24.24.0, OpenSSL 4.1.1, 4 KiB synthetic payload, 50
 | ML-DSA-65 sign | 0.642 ms | 1,557 |
 | ML-DSA-65 verify | 0.143 ms | 7,016 |
 
-These are historical local microbenchmarks, not v0.20 release measurements or comparisons against other libraries. Hardware, runtime, workload and configuration affect results.
+These are historical local microbenchmarks, not Sovereign release measurements or comparisons against other libraries. Hardware, runtime, workload and configuration affect results.
 
 ```sh
 ./kryptweave compare
@@ -964,7 +1259,7 @@ Compare performance within the intended operation and security context. A faster
 
 ## Architecture
 
-Two distinct execution planes. One reviews source and policy. The other performs cryptography when explicitly invoked by an application. Installing the first does not magically enforce the second.
+Three distinct execution planes: read-only source review, explicitly authorized synthetic behavior testing, and application cryptography. Installing the review plane does not enforce the application plane. The diagram below shows the original review/application boundaries, followed by the Sovereign assurance plane.
 
 ```mermaid
 flowchart TB
@@ -1008,6 +1303,27 @@ flowchart TB
 
 The direct application-to-SDK path is intentional in the diagram: the optional firewall cannot govern calls that bypass it. The review plane does not sit in the application's request path or automatically connect to the database. Reports and generated bundles need manual review. MCP has no link to the write plane.
 
+### Sovereign assurance plane
+
+```mermaid
+flowchart LR
+    A[Reviewed synthetic app] --> B[Explicit adapter]
+    C[Contract] --> D[VERITAS]
+    B --> D
+    E[Git-visible source and policy] --> F[EVIDENCE]
+    D --> F
+    F --> G[Baseline and candidate]
+    G --> H[SOVEREIGN gate]
+    I[Static policy check] --> H
+    B --> J[IMMUNE campaign]
+    E --> K[TWIN copy]
+    K --> D
+    L[Opt-in SPECTRE] --> M[ATLAS unbound aggregates]
+    I --> N[EVOLVE plan]
+```
+
+IMMUNE, SPECTRE, TWIN and EVOLVE are separately invoked controls, not mandatory inputs to the current combined gate. No application execution is reachable through MCP. The evidence and adapter processes must be trusted separately.
+
 ### Repository map
 
 | Path | Responsibility |
@@ -1021,6 +1337,11 @@ The direct application-to-SDK path is intentional in the diagram: the optional f
 | [`src/quantum.mjs`](src/quantum.mjs) | Migration priorities and candidate CBOM |
 | [`src/vault.mjs`](src/vault.mjs) / [`src/vault-store.mjs`](src/vault-store.mjs) | Key-ring lifecycle and encrypted persistence |
 | [`src/firewall.mjs`](src/firewall.mjs) | Optional runtime adapter |
+| [`src/contract.mjs`](src/contract.mjs) / [`src/veritas.mjs`](src/veritas.mjs) | Declared claims and scoped behavior verification |
+| [`src/evidence.mjs`](src/evidence.mjs) / [`src/sovereign.mjs`](src/sovereign.mjs) | Source receipts, comparison and combined gate |
+| [`src/immune.mjs`](src/immune.mjs) / [`src/twin.mjs`](src/twin.mjs) | Variant campaigns and temporary source copy |
+| [`src/spectre.mjs`](src/spectre.mjs) / [`src/atlas.mjs`](src/atlas.mjs) | Explicit runtime observation and source reference graph |
+| [`src/evolve.mjs`](src/evolve.mjs) / [`src/agent-ready.mjs`](src/agent-ready.mjs) | Migration rehearsal and agent onboarding |
 | [`src/mcp.mjs`](src/mcp.mjs) | Local read-only JSON-RPC tools |
 | [`sdk/python/`](sdk/python/) / [`sdk/go/`](sdk/go/) / [`src/web.mjs`](src/web.mjs) | Symmetric adapters |
 | [`test/`](test/) / [`tools/`](tools/) / [CI](.github/workflows/ci.yml) | Regression, packaging and release verification |
@@ -1035,6 +1356,9 @@ The direct application-to-SDK path is intentional in the diagram: the optional f
 | CI policy | Trusted scanner revision and reviewed policy | Protection from contributors allowed to change the gate |
 | Key storage | Explicit snapshot selection and protected passphrase | HSM/KMS, automatic rollback protection, multi-process coordination |
 | MCP | Project scope and read-only tool contracts | Control of the external client's data handling |
+| Synthetic adapters | Explicit authorization, trusted code, bounded child processes | OS isolation, independent adapter honesty, descendant process containment |
+| Evidence | Reviewed contract, policy, adapter and selected engine/runtime identity | Signature, trusted timestamp, dependency attestation, replay protection |
+| SPECTRE | Explicit observer and process-local state | Global/cross-process nonce uniqueness or complete operation observation |
 | Release | Trusted expected digest; optional independently trusted signature key | Automatic trust establishment or signed-release freshness |
 
 ---
@@ -1064,7 +1388,7 @@ npm run release:package
 KW_PYTHON="$PWD/.venv-kw/bin/python" npm run release:check
 ```
 
-Genesis and Evolution are experimental GitHub prereleases. npm and PyPI publication are not active, and `private: true` remains enabled in npm metadata. The published release ZIPs are preserved unchanged by this documentation update: they are not silently rebuilt when the `main` README changes.
+Genesis and Evolution are historical experimental GitHub prereleases. Sovereign v0.30.0 is an experimental source preview; consult [Releases](https://github.com/0x01776Prt/kryptweave/releases) for the published tag and actual asset manifest. npm and PyPI publication are not active, and `private: true` remains enabled in npm metadata. The published release ZIPs are preserved unchanged by this documentation update: they are not silently rebuilt when the `main` README changes.
 
 | Release | Archive | SHA-256 |
 | --- | --- | --- |
@@ -1084,33 +1408,38 @@ The published artifact's recorded result was `verified: true, authenticated: fal
 
 ## Public development roadmap
 
-The following are development targets, not features shipped in Evolution or guaranteed release dates. No new research lab expansion is required to deliver them.
+Genesis and Evolution remain immutable historical releases. The scoped Sovereign implementation is the v0.30.0 source baseline, not production assurance. Future milestones below are targets, not release dates.
 
-| Milestone | Intended scope |
+| Milestone | Intended scope / development status |
 | --- | --- |
-| `v0.21` | Cross-platform installation and distribution; Windows verification |
-| `v0.22` | Reviewed GitHub/GitLab CI integration and report ingestion |
-| `v0.23` | Additional SDKs, gated by shared vectors and interoperability |
-| `v0.24` | Signed release and secure update lifecycle design |
-| `v0.25–0.26` | OS key stores, external KMS adapters and stronger key lifecycle controls |
-| `v0.27–0.29` | Framework integration packs, workspace management and governance |
-| `v0.30` / Sovereign | Proposed third public preview, contingent on verified implementation |
+| `v0.21` | Agent Ready — local discovery and MCP probe |
+| `v0.22` | Contract — declarative synthetic behavior tests |
+| `v0.23` | Veritas — explicit synthetic application and lifecycle verification |
+| `v0.24` | Evidence — source-bound local receipts and comparison |
+| `v0.25–0.30` | Sovereign — IMMUNE, SPECTRE, ATLAS, TWIN, EVOLVE and combined gate; see [scope](docs/SOVEREIGN.md) |
+| `v0.31+` / Identity | Signed evidence, scoped identity and verifier trust design |
+| `v0.32+` / Governance | Reviewed contextual policies and protected baseline workflows |
+| `v0.33+` / Recovery | External key stores, recovery rehearsals and safer lifecycle controls |
+| `v0.34+` / Intel | Reviewed dependency/threat intelligence |
+| `v0.35+` / Resilience | Reproducible coverage metrics and independent benchmarks |
+| Parallel work | Windows distribution, real framework adapters, agent-client verification, stronger isolation, independent audit |
 | `v1.0` | Stable release only after independent review and resolution of critical limitations |
 
-### Genesis → Evolution
+### Genesis → Evolution → Sovereign
 
-| Capability | Genesis | Evolution |
-| --- | :---: | :---: |
-| Node test cases (count, not pass claim) | 96 | 141 |
-| Terminal choices | 23 | 31 |
-| Read-only MCP tools | 3 | 6 |
-| Git-aware review / SARIF | — | Yes |
-| Staged Autopilot | — | Yes |
-| Quantum plan / candidate CBOM | — | Yes |
-| Persistent encrypted snapshot files | — | Yes |
-| Optional runtime crypto policy | — | Yes |
-| Bounded constant and hash-handle hints | — | Yes |
-| Independent security audit | — | — |
+| Capability | Genesis | Evolution | Sovereign |
+| --- | :---: | :---: | :---: |
+| Node test cases | 96 | 141 | 176 |
+| Terminal choices | 23 | 31 | 34 |
+| Read-only MCP tools | 3 | 6 | 10 |
+| Git-aware review / candidate SARIF | — | Yes | Yes |
+| Staged Autopilot, candidate CBOM | — | Yes | Yes |
+| Persistent vault / runtime SDK policy | — | Yes | Yes |
+| Synthetic behavior contracts and lifecycle tests | — | — | Yes |
+| Source-bound receipts and regression gate | — | — | Yes |
+| Variant campaigns, explicit AES observation, copy rehearsal | — | — | Scoped |
+| Native signature transition rehearsal | — | — | Scoped |
+| Independent security audit | — | — | — |
 
 ## Contributing
 
@@ -1122,7 +1451,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report potential security vulnerabilitie
 
 ### What's still open
 
-Independent cryptographic review, broader cross-provider PQ testing, whole-program semantic/dataflow analysis, external KMS/HSM integration, rollback-resistant key management, Windows installation support and registry publication are outstanding. Rust, Java, .NET and WASM SDKs are not included in Evolution. These are potential future directions, not shipped capabilities or promises.
+Independent cryptographic review, broader cross-provider PQ testing, whole-program semantic/dataflow analysis, external KMS/HSM integration, rollback-resistant key management, Windows installation support and registry publication are outstanding. Rust, Java, .NET and WASM SDKs are not included in Sovereign. These are potential future directions, not shipped capabilities or promises.
 
 ## License
 
@@ -1132,13 +1461,13 @@ Independent cryptographic review, broader cross-provider PQ testing, whole-progr
 
 <div align="center">
 
-### KRYPTWEAVE / EVOLUTION
+### KRYPTWEAVE / SOVEREIGN
 
 **Code generation was never the hard part. Trusting what it generated is.**
 
 Read the code. Question the assumptions. Reproduce the result.
 
-[Source](https://github.com/0x01776Prt/kryptweave) · [Release](https://github.com/0x01776Prt/kryptweave/releases/tag/v0.20.0) · [Security](SECURITY.md)
+[Source](https://github.com/0x01776Prt/kryptweave) · [Releases](https://github.com/0x01776Prt/kryptweave/releases) · [Security](SECURITY.md)
 
 *Algorithms evolve. Your application should not have to start from zero every time they do.*
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.30.0 — SOVEREIGN development candidate (consolidated 0.25–0.30)
+
+- IMMUNE: explicit synthetic variant campaigns with baseline and claim-specific detection; operational errors never count as detection.
+- SPECTRE: opt-in native AES-GCM initialization observer, ephemeral private pair tracking, bounded same-observer repeat rejection.
+- ATLAS: source-reference graph and separate validated runtime aggregate import.
+- TWIN: bounded Git-visible source copy, trusted adapter rehearsal and before/after drift checks; no OS sandbox.
+- EVOLVE: review-only migration evidence checklist and native synthetic RSA-PSS to ML-DSA-65 signature-version rehearsal.
+- SOVEREIGN: combined policy/evidence gate, read-only review, two new read-only MCP tools, developer acceptance commands.
+- Evidence v0.24 receipts remain inspectable; cross-engine comparisons block. No new dependencies or cryptographic formats, no public release or production claim.
+
 ## 0.24.0 — EVIDENCE development candidate
 
 - Capture explicit VERITAS runs in exclusive local checksum receipts with before/after bounded Git-visible source snapshots and a selected engine digest.

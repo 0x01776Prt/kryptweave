@@ -1,0 +1,392 @@
+{
+  "schema": "kw-sovereign-acceptance-v1",
+  "baselineGate": true,
+  "twin": {
+    "gate": true,
+    "sourceStable": true,
+    "twinStable": true
+  },
+  "candidateGate": false,
+  "regressions": [
+    "wrong_context_rejection"
+  ],
+  "comparisonGate": false,
+  "combinedGate": false,
+  "controls": {
+    "schema": "kw-sovereign-demo-v1",
+    "scope": "bundled_synthetic_controls",
+    "immune": {
+      "schema": "kw-immune-v1",
+      "scope": "bundled_synthetic_fixture",
+      "baselineGate": true,
+      "cases": [
+        {
+          "variant": "context",
+          "claim": "wrong_context_rejection",
+          "status": "DETECTED",
+          "checks": [
+            {
+              "id": "round_trip",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_key_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_context_rejection",
+              "status": "FAILED"
+            },
+            {
+              "id": "tamper_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "plaintext_persistence",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "tenant_authorization",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "restart_recovery",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "key_rotation",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "backup_recovery",
+              "status": "VERIFIED"
+            }
+          ],
+          "workerInvocations": 45
+        },
+        {
+          "variant": "plaintext",
+          "claim": "plaintext_persistence",
+          "status": "DETECTED",
+          "checks": [
+            {
+              "id": "round_trip",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_key_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_context_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "tamper_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "plaintext_persistence",
+              "status": "FAILED"
+            },
+            {
+              "id": "tenant_authorization",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "restart_recovery",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "key_rotation",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "backup_recovery",
+              "status": "VERIFIED"
+            }
+          ],
+          "workerInvocations": 45
+        },
+        {
+          "variant": "tenant",
+          "claim": "tenant_authorization",
+          "status": "DETECTED",
+          "checks": [
+            {
+              "id": "round_trip",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_key_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_context_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "tamper_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "plaintext_persistence",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "tenant_authorization",
+              "status": "FAILED"
+            },
+            {
+              "id": "restart_recovery",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "key_rotation",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "backup_recovery",
+              "status": "VERIFIED"
+            }
+          ],
+          "workerInvocations": 40
+        },
+        {
+          "variant": "rotation",
+          "claim": "key_rotation",
+          "status": "DETECTED",
+          "checks": [
+            {
+              "id": "round_trip",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_key_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_context_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "tamper_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "plaintext_persistence",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "tenant_authorization",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "restart_recovery",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "key_rotation",
+              "status": "FAILED"
+            },
+            {
+              "id": "backup_recovery",
+              "status": "VERIFIED"
+            }
+          ],
+          "workerInvocations": 44
+        },
+        {
+          "variant": "backup",
+          "claim": "backup_recovery",
+          "status": "DETECTED",
+          "checks": [
+            {
+              "id": "round_trip",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_key_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_context_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "tamper_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "plaintext_persistence",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "tenant_authorization",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "restart_recovery",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "key_rotation",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "backup_recovery",
+              "status": "FAILED"
+            }
+          ],
+          "workerInvocations": 45
+        },
+        {
+          "variant": "volatile",
+          "claim": "restart_recovery",
+          "status": "DETECTED",
+          "checks": [
+            {
+              "id": "round_trip",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_key_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "wrong_context_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "tamper_rejection",
+              "status": "VERIFIED"
+            },
+            {
+              "id": "plaintext_persistence",
+              "status": "FAILED"
+            },
+            {
+              "id": "tenant_authorization",
+              "status": "FAILED"
+            },
+            {
+              "id": "restart_recovery",
+              "status": "FAILED"
+            },
+            {
+              "id": "key_rotation",
+              "status": "FAILED"
+            },
+            {
+              "id": "backup_recovery",
+              "status": "FAILED"
+            }
+          ],
+          "workerInvocations": 31
+        }
+      ],
+      "detected": 6,
+      "selected": 6,
+      "gate": true,
+      "productionVerified": false,
+      "note": "Detection of requested synthetic defects only. Adapter implements variant semantics; not independent fault injection or a security score. No source edits or key changes outside trusted adapter behavior."
+    },
+    "spectre": {
+      "schema": "kw-spectre-v1",
+      "scope": "explicit_native_aes_gcm_initializations",
+      "algorithm": "aes-256-gcm",
+      "encrypt": 1,
+      "decrypt": 1,
+      "observedNonceReuse": 0,
+      "blockedReuse": 0,
+      "providerErrors": 0,
+      "invalidInputs": 0,
+      "budgetExceeded": 0,
+      "maxOperations": 10000,
+      "blockReuse": true,
+      "gate": true,
+      "productionVerified": false,
+      "limitations": [
+        "in_process_only",
+        "initializations_not_completed_operations",
+        "no_cross_process_nonce_history",
+        "uninstrumented_calls_unknown",
+        "no_raw_key_nonce_or_plaintext_in_report"
+      ]
+    },
+    "spectreNegative": {
+      "schema": "kw-spectre-v1",
+      "scope": "explicit_native_aes_gcm_initializations",
+      "algorithm": "aes-256-gcm",
+      "encrypt": 2,
+      "decrypt": 1,
+      "observedNonceReuse": 1,
+      "blockedReuse": 1,
+      "providerErrors": 0,
+      "invalidInputs": 0,
+      "budgetExceeded": 0,
+      "maxOperations": 10000,
+      "blockReuse": true,
+      "gate": false,
+      "productionVerified": false,
+      "limitations": [
+        "in_process_only",
+        "initializations_not_completed_operations",
+        "no_cross_process_nonce_history",
+        "uninstrumented_calls_unknown",
+        "no_raw_key_nonce_or_plaintext_in_report"
+      ]
+    },
+    "evolve": {
+      "schema": "kw-evolve-rehearsal-v1",
+      "scope": "synthetic_signature_transition",
+      "status": "VERIFIED",
+      "checks": [
+        {
+          "id": "historical_signature_verifies",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "new_signature_verifies",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "modified_new_message_rejected",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "modified_old_message_rejected",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "legacy_disabled_policy_rejects",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "unknown_version_rejected",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "wrong_version_rejected",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "old_signature_not_new_format",
+          "status": "VERIFIED"
+        }
+      ],
+      "signatureBytes": {
+        "legacy": 256,
+        "current": 3309
+      },
+      "gate": true,
+      "productionVerified": false,
+      "note": "Ephemeral RSA-PSS to ML-DSA-65 version-routing rehearsal, not an interoperable protocol, PQ readiness assessment or automatic migration."
+    },
+    "gate": true,
+    "productionVerified": false,
+    "note": "Bundled demonstration, not a test of any user project. Missing native PQ blocks this demo."
+  },
+  "gate": true,
+  "productionVerified": false
+}

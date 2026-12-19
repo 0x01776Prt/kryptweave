@@ -35,3 +35,6 @@ VERITAS executes reviewed synthetic application adapters only with explicit user
 
 ### EVIDENCE (development)
 Use `evidence run` only for explicitly approved, reviewed synthetic adapters. Compare receipts with `evidence compare` and check source drift with `evidence status`; never treat an unsigned receipt as independent proof or bypass an incompatible/blocked gate. See `docs/EVIDENCE.md`.
+
+### SOVEREIGN (development)
+Use `crypto_atlas` and `evolve_plan` only for read-only source review; neither proves deployed usage. `sovereign review` is not a security pass. `immune` and `twin` run explicitly approved, reviewed synthetic adapters only, never production or unknown code. SPECTRE observes only explicit native AES-GCM initializations in one observer. Do not disable reuse protection for real data. `sovereign gate` requires current passing policy and compatible source-bound receipts, but receipts are unsigned. Never alter a test, baseline or policy merely to pass. No automatic PQ migration, key deletion or deployment.

@@ -100,3 +100,9 @@ The explicit synthetic adapter runner executes trusted local JavaScript with OS 
 
 ### EVIDENCE receipts (v0.24 development)
 Unsigned local checksums are not attestations. Git-visible before/after snapshots exclude ignored dependencies, external state and transient modifications; trusted adapters can fabricate results and are not sandboxed. Do not accept these receipts as production deployment authorization or proof of origin.
+
+## SOVEREIGN v0.30 assurance boundaries
+
+IMMUNE executes declared synthetic adapter variants, not automatic source mutation or independent fault injection. SPECTRE observes only explicit in-process AES-GCM initializations and rejects repeated key/nonce pairs within one observer by default; it cannot guarantee global uniqueness or observe completed or uninstrumented operations. ATLAS is a heuristic source-reference graph; imported runtime aggregates are unbound and untrusted. TWIN copies bounded Git-visible files for rehearsal, not an OS sandbox; adapters retain the current user's permissions and may access host resources. EVOLVE performs only a synthetic native signature-transition rehearsal, not production migration or quantum-readiness certification.
+
+The combined gate requires matching valid Git-visible policy identity, compatible passing receipts, current source/engine/runtime match and static policy success. It is a local control, not an independent attestation. Unsigned receipts can be fabricated, test adapters can lie, and ignored/transitive code and environmental dependencies are not comprehensively captured. Protect the reviewed baseline, policy, test harness and CI independently. Do not execute untrusted adapters or test live secrets, financial data, or production systems. See docs/SOVEREIGN.md and docs/EVIDENCE.md. No automatic key destruction, policy weakening or deployment is authorized.

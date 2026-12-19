@@ -6,7 +6,7 @@ import { pqStatus } from './pq.mjs';
 
 const cli = fileURLToPath(new URL('../bin/kryptweave.mjs', import.meta.url));
 const priorities = { high: 0, medium: 1, info: 2 };
-const toolNames = ['audit_crypto', 'generate_migration', 'list_crypto_rules', 'sentinel_review', 'crypto_inventory', 'quantum_migration', 'security_check', 'contract_status'];
+const toolNames = ['audit_crypto', 'generate_migration', 'list_crypto_rules', 'sentinel_review', 'crypto_inventory', 'quantum_migration', 'security_check', 'contract_status', 'crypto_atlas', 'evolve_plan'];
 
 // One bounded source scan, with no implicit policy creation or project execution.
 export function securityCheck(directory) {
@@ -66,5 +66,5 @@ export function agentSetup(directory) {
   // POSIX quoting protects spaces, single quotes and shell metacharacters. Windows users use argv/config.
   const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
   const posixCommand=process.platform==='win32'?null:`cd ${quote(root)} && ${claude.map(quote).join(' ')}`;
-  return {schema:'kw-agent-setup-v1',project:root,probe:{status:'PASS',protocol:'2025-11-25',tools:tools.map(t=>t.name),ruleCount:rules.length},config,claude:{argv:claude,posixCommand,verifyArgv:['claude','mcp','list'],removeArgv:['claude','mcp','remove','--scope','local','kryptweave']},prompt:'Use security_check on the configured project before changing crypto code. Use contract_status to distinguish declared requirements from verified behavior. Explain blockers and findings, propose a minimal plan, ask before edits, and re-run the check plus application tests. Never weaken policy or expose secrets to make a check pass.',note:'Probe tests KryptWeave locally, not a connected Claude or ChatGPT client. Review and run registration yourself. Do not copy project-specific absolute paths into shared config. MCP findings can expose sensitive path names to your assistant; authorize that separately.'};
+  return {schema:'kw-agent-setup-v1',project:root,probe:{status:'PASS',protocol:'2025-11-25',tools:tools.map(t=>t.name),ruleCount:rules.length},config,claude:{argv:claude,posixCommand,verifyArgv:['claude','mcp','list'],removeArgv:['claude','mcp','remove','--scope','local','kryptweave']},prompt:'Use security_check on the configured project before changing crypto code. Use contract_status to distinguish declared requirements from verified behavior. Use crypto_atlas and evolve_plan for read-only review. Explain blockers and findings, propose a minimal plan, ask before edits or trusted synthetic adapter execution, and compare current evidence against an approved baseline. Never weaken policy or expose secrets to make a check pass.',note:'Probe tests KryptWeave locally, not a connected Claude or ChatGPT client. Review and run registration yourself. Do not copy project-specific absolute paths into shared config. MCP findings can expose sensitive path names to your assistant; authorize that separately.'};
 }

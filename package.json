@@ -1,6 +1,6 @@
 {
   "name": "kryptweave",
-  "version": "0.24.0",
+  "version": "0.30.0",
   "description": "Terminal-first experimental cryptography SDK, crypto policy and AI-assisted development tools",
   "private": true,
   "type": "module",
@@ -15,6 +15,10 @@
     "./contract": {
       "types": "./src/contract.d.ts",
       "import": "./src/contract.mjs"
+    },
+    "./spectre": {
+      "types": "./src/spectre.d.ts",
+      "import": "./src/spectre.mjs"
     },
     "./web": {
       "types": "./src/web.d.ts",
@@ -33,7 +37,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node --test",
+    "test": "node --test --test-concurrency=2",
     "demo": "node examples/demo.mjs",
     "audit:demo": "node bin/kryptweave.mjs audit fixtures/demo",
     "bench": "node examples/bench.mjs",
@@ -64,6 +68,8 @@
     "test:firewall": "node --test test/firewall.test.mjs",
     "test:veritas": "node --test test/veritas.test.mjs",
     "test:contract": "node --test test/contract.test.mjs",
+    "test:sovereign": "node --test test/sovereign.test.mjs",
+    "sovereign:demo": "node tools/sovereign-demo.mjs",
     "test:intelligence": "node --test test/intelligence.test.mjs"
   },
   "dependencies": {

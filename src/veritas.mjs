@@ -103,8 +103,9 @@ export function veritasDemo({defect='none'}={}){
   if(!variants.includes(defect))throw Error('Unknown demo defect.');
   return {...run({schema:'kw-contract-v1',claims:contractClaims},demo,defect),demo:defect};
 }
-export function verifyApplication(directory,{adapter,allowExec=false}={}){
+export function verifyApplication(directory,{adapter,allowExec=false,variant='none'}={}){
   if(allowExec!==true)throw Error('Execution requires --allow-exec for a reviewed synthetic adapter.');
+  if(!variants.includes(variant))throw Error('Unknown synthetic variant.');
   const root=project(directory),contract=readContract(root),file=adapterPath(root,adapter);
-  return run(contract,file,'none');
+  return run(contract,file,variant);
 }
