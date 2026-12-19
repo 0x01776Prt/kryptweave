@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="460" viewBox="0 0 1440 460" role="img" aria-labelledby="title desc">
+  <title id="title">KryptWeave / Evolution</title>
+  <desc id="desc">Black and acid-green terminal-inspired wordmark with an abstract interwoven circuit motif. Cryptographic infrastructure for AI-assisted development. Experimental public preview v0.20.0.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#253029" stroke-width="1" opacity=".46"/></pattern>
+    <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#0b100e"/><stop offset="1" stop-color="#101c15"/></linearGradient>
+    <clipPath id="frame"><rect x="1" y="1" width="1438" height="458" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1440" height="460" fill="#0b100e"/>
+    <rect x="850" width="590" height="460" fill="url(#fade)"/>
+    <rect x="885" width="555" height="460" fill="url(#grid)"/>
+    <path d="M0 60H1440M0 405H1440" stroke="#26342c"/>
+    <path d="M42 0V460M1398 0V460" stroke="#26342c" stroke-dasharray="4 8"/>
+    <rect x="64" y="22" width="13" height="13" rx="2" fill="#a8ff60"/>
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="14" letter-spacing="2">
+      <text x="90" y="34" fill="#a8ff60">KRYPTWEAVE PROJECT / OPEN SOURCE</text>
+      <text x="1374" y="34" fill="#9aaea0" text-anchor="end">RELEASE 020 // EVOLUTION</text>
+      <text x="65" y="108" fill="#9aaea0">CRYPTOGRAPHIC INFRASTRUCTURE</text>
+    </g>
+    <text x="61" y="210" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="100" letter-spacing="-4" fill="#f2f7f2">KRYPT<tspan fill="#a8ff60">WEAVE</tspan></text>
+    <text x="68" y="254" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="25" letter-spacing="9" fill="#a8ff60">/ E V O L U T I O N</text>
+    <text x="68" y="314" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#d3ddd5">Don't just generate code.</text>
+    <text x="68" y="346" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#f2f7f2">Govern its cryptography.</text>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="square">
+      <path d="M1067 94L1221 94 1321 194 1221 294 1067 294 967 194Z" stroke="#334d3a" stroke-width="1.5" stroke-dasharray="5 8"/>
+      <path d="M1067 112L1206 112 1288 194 1206 276 1067 276 985 194Z" stroke="#465d4b" stroke-width="1.5"/>
+      <path d="M1007 194L1090 111H1197L1280 194 1197 277H1090L1007 194" stroke="#a8ff60" stroke-width="14"/>
+      <path d="M1050 150L1090 190 1176 190 1218 148M1050 238L1090 198 1176 198 1218 240" stroke="#0b100e" stroke-width="21"/>
+      <path d="M1050 150L1090 190 1176 190 1218 148M1050 238L1090 198 1176 198 1218 240" stroke="#e0f2d8" stroke-width="9"/>
+      <path d="M1280 194H1355M967 194H910M1143 277V332M1143 111V76" stroke="#6d9c68" stroke-width="2"/>
+      <circle cx="1355" cy="194" r="4" fill="#a8ff60"/><circle cx="910" cy="194" r="4" fill="#a8ff60"/><circle cx="1143" cy="332" r="4" fill="#a8ff60"/>
+    </g>
+    <text x="1143" y="366" fill="#a3b5a5" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="13" text-anchor="middle" letter-spacing="2">PRIMITIVES / POLICY / EVIDENCE</text>
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="14" letter-spacing="1">
+      <text x="66" y="436" fill="#d6e0d7">LOCAL FIRST  /  TERMINAL FIRST  /  MIT</text>
+      <text x="1374" y="436" text-anchor="end" fill="#ffcb7b">EXPERIMENTAL PREVIEW // NOT INDEPENDENTLY AUDITED</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1438" height="458" rx="14" fill="none" stroke="#425745" stroke-width="2"/>
+</svg>
