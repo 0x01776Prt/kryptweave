@@ -28,3 +28,6 @@ dist/
 security-report*.json
 *.p12
 *.pfx
+
+# Local Sentinel reports (may expose filenames)
+*.sarif

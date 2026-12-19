@@ -44,7 +44,8 @@ export function audit(directory) {
     catch { stats.skipped++; stats.truncated=true; continue; }
     for (const e of entries) {
       if (++stats.entries > MAX_ENTRIES || stats.files >= MAX_FILES || stats.bytes >= MAX_BYTES || findings.length >= MAX_FINDINGS) { stats.truncated = true; break outer; }
-      if (e.name.startsWith('.') || excluded.has(e.name) || secretName.test(e.name) || e.isSymbolicLink()) { stats.skipped++; continue; }
+      if (e.name.startsWith('.') || excluded.has(e.name) || secretName.test(e.name)) { stats.skipped++; continue; }
+      if (e.isSymbolicLink()) { stats.skipped++; stats.truncated=true; continue; }
       const file = path.join(dir,e.name);
       if (e.isDirectory()) { pending.push(file); continue; }
       if (!e.isFile() || !ext.has(path.extname(e.name).toLowerCase())) continue;

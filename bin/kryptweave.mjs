@@ -2,11 +2,11 @@
 import { preview, apply, rollback } from '../src/autofix.mjs';
 import { audit, plan, gate } from '../src/audit.mjs';
 const [cmd,...args] = process.argv.slice(2);
-const help = 'KryptWeave 0.14.0 (experimental)\n  audit [directory] [--json] [--fail-on=high|medium|info|none]\n  fix [directory] --dry-run [--file=relative.js]\n  fix [directory] --apply --file=relative.js --expect=PREVIEW_ID\n  rollback [directory] --file=relative.js --expect=PREVIEW_ID\n  verify [directory] [--json] [--fail-on=high|medium|info|none]\n  mcp [directory]\n  pq-status\n  menu [directory]\n  doctor\n  lab symmetric|password|pq|vault|bench\n  review [directory] [--output=NEW.json]\n  mcp-config [directory]\n  init [directory] [--profile=standard|strict|pq] [--apply]\n  policy [directory]\n  protect [directory] [--watch] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  watch [directory] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  compare [--json]\n  ai [directory]\n  install-global [--apply]\n  uninstall [--apply]\n  ci [directory]\n  integrate [directory] [--stack=auto|node|python|both] [--apply --expect=PREVIEW_ID]\n  release-verify ARTIFACT MANIFEST [TRUSTED-PUBLIC.pem SIGNATURE]\n  --version';
+const help = 'KryptWeave 0.15.0 (experimental)\n  audit [directory] [--json] [--fail-on=high|medium|info|none]\n  fix [directory] --dry-run [--file=relative.js]\n  fix [directory] --apply --file=relative.js --expect=PREVIEW_ID\n  rollback [directory] --file=relative.js --expect=PREVIEW_ID\n  verify [directory] [--json] [--fail-on=high|medium|info|none]\n  mcp [directory]\n  pq-status\n  menu [directory]\n  doctor\n  lab symmetric|password|pq|vault|bench\n  review [directory] [--output=NEW.json]\n  mcp-config [directory]\n  init [directory] [--profile=standard|strict|pq] [--apply]\n  policy [directory]\n  protect [directory] [--watch] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  watch [directory] [--interval=3] [--cycles=10] [--stop-on-fail] [--json]\n  compare [--json]\n  ai [directory]\n  install-global [--apply]\n  uninstall [--apply]\n  ci [directory]\n  integrate [directory] [--stack=auto|node|python|both] [--apply --expect=PREVIEW_ID]\n  sentinel [directory] [--base=FULL_COMMIT_ID] [--format=text|json|sarif] [--output=NEW_FILE]\n  inventory [directory] [--output=NEW.json]\n  release-verify ARTIFACT MANIFEST [TRUSTED-PUBLIC.pem SIGNATURE]\n  --version';
 try {
   if (!cmd && process.stdin.isTTY && process.stdout.isTTY) { const {terminal}=await import('../src/terminal.mjs'); await terminal(); }
   else if (!cmd || ['--help','-h','help'].includes(cmd)) console.log(help);
-  else if (cmd==='--version') console.log('0.14.0');
+  else if (cmd==='--version') console.log('0.15.0');
   else if (['menu','doctor','lab','review','mcp-config'].includes(cmd)) {
     const t=await import('../src/terminal.mjs');
     if(cmd==='doctor'){if(args.length)throw Error('invalid arguments');console.log(JSON.stringify(t.doctor(),null,2));}
@@ -23,6 +23,21 @@ try {
     const {interruptibleWatch,formatWatch}=await import('../src/watch.mjs');
     const result=await interruptibleWatch(dirs[0]??'.',{interval:Number(flags.find(a=>a.startsWith('--interval='))?.slice(11)??3),cycles:Number(flags.find(a=>a.startsWith('--cycles='))?.slice(9)??0),stopOnFail:flags.includes('--stop-on-fail'),emit:e=>console.log(flags.includes('--json')?JSON.stringify(e):formatWatch(e))});
     process.exitCode=result.stopped?130:result.exitCode;
+  }
+  else if(cmd==='sentinel'||cmd==='inventory') {
+    const dirs=args.filter(a=>!a.startsWith('-')),flags=args.filter(a=>a.startsWith('-'));
+    const allowed=a=>/^--output=.+$/.test(a)||cmd==='sentinel'&&(/^--base=([a-f0-9]{40}|[a-f0-9]{64})$/.test(a)||/^--format=(text|json|sarif)$/.test(a));
+    if(dirs.length>1||flags.some(a=>!allowed(a))||new Set(flags.map(a=>a.split('=')[0])).size!==flags.length)throw Error('invalid sentinel/inventory arguments; see --help');
+    const {sentinel,cryptoInventory,toSarif,formatSentinel,writeSentinelReport}=await import('../src/sentinel.mjs');
+    const dir=dirs[0]??'.',output=flags.find(a=>a.startsWith('--output='))?.slice(9);
+    if(cmd==='inventory'){
+      const result=cryptoInventory(dir);if(output)writeSentinelReport(output,result);console.log(JSON.stringify(result,null,2));if(!result.completeWithinScanLimits)process.exitCode=2;
+    }else{
+      const result=sentinel(dir,{base:flags.find(a=>a.startsWith('--base='))?.slice(7)}),format=flags.find(a=>a.startsWith('--format='))?.slice(9)??'text';
+      const data=format==='sarif'?toSarif(result):result;
+      if(output)writeSentinelReport(output,data);
+      console.log(format==='text'?formatSentinel(result):JSON.stringify(data,null,2));if(!result.gate)process.exitCode=2;
+    }
   }
   else if(cmd==='compare') {
     if(args.length>1||args.some(a=>a!=='--json'))throw Error('invalid compare arguments');
