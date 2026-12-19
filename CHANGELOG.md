@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0 — Persistent Vault development candidate
+
+- Add explicitly selected immutable encrypted snapshot files, verified create/rotation, backup and metadata-only CLI.
+- Preserve existing snapshot and record formats; no automatic active pointer, key deletion, migration or remote service.
+- POSIX owner-only directory requirement, no overwrite, bounded reads, and file/directory sync with explicit uncertain-publication errors.
+
 ## 0.17.0 — Quantum Migration development candidate
 
 - Add read-only prioritized migration plans, allowlisted AST algorithm hints and CycloneDX 1.6 candidate CBOM export.

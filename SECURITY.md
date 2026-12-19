@@ -69,6 +69,10 @@ The planner is a read-only source inventory review, not risk assessment or secur
 
 Offline release manifests bind a regular file's basename, length and SHA-256 digest. Optional detached Ed25519 signatures are verified only against an explicitly supplied, independently trusted public key. Hash-only checks are not publisher authentication. This tool does not establish trust, enforce freshness, prevent signed-release rollback, safely extract untrusted archives, protect signing keys, or prevent concurrent replacement after verification. Do not use a verifier taken from an unverified download as the sole basis of trust. The bundle carries no maintainer signing key or signature. Package inventory checks are not secret scans, advisory checks or supply-chain attestations. Publication guard remains enabled. The owner must configure a private disclosure channel before public distribution; do not post actual secrets or exploit details in public issues.
 
+## v0.18 persistent vault files
+
+Experimental single-operator POSIX storage of unchanged kwv1 snapshots. The private directory and all ancestors must be trusted and stable; permissions and link checks are not a sandbox or race-proof against concurrent hostile changes. File and directory fsync are requested; durability depends on the filesystem/device. Publication errors after linking may leave a complete destination; inspect it and never blindly retry. No latest-version pointer, rollback prevention, locking across operators, usage accounting, deletion, KMS/HSM or disaster recovery orchestration. Old snapshots retain old keys and passphrases. The CLI accepts a bounded passphrase via non-TTY stdin, never arguments or MCP. JavaScript strings and OS buffers cannot be guaranteed erased. Use only synthetic data before independent review.
+
 ## Responsible disclosure
 
 Report potential vulnerabilities privately through:
