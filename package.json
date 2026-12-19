@@ -1,6 +1,6 @@
 {
   "name": "kryptweave",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "Terminal-first experimental cryptography SDK, crypto policy and AI-assisted development tools",
   "private": true,
   "type": "module",
@@ -62,6 +62,7 @@
     "test:quantum": "node --test test/quantum.test.mjs",
     "test:vault-store": "node --test test/vault-store.test.mjs",
     "test:firewall": "node --test test/firewall.test.mjs",
+    "test:veritas": "node --test test/veritas.test.mjs",
     "test:contract": "node --test test/contract.test.mjs",
     "test:intelligence": "node --test test/intelligence.test.mjs"
   },

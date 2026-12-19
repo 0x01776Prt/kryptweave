@@ -30,3 +30,5 @@ Source intelligence: same-file bounded AST hints are not complete semantic or ta
 For the first project review use `kryptweave check . --json` or the read-only MCP `security_check` tool. A missing or invalid policy, incomplete scan, or failed configured threshold never passes. `agent-setup` only probes the local server and prints configuration; do not register or send project findings to an external assistant without approval.
 
 Read `contract_status` before asserting cryptographic behavior. A declaration is not evidence. Only explicitly approved, reviewed synthetic adapter tests may execute; MCP never executes adapters. Do not suppress required claims or treat unsupported lifecycle checks as passing.
+
+VERITAS executes reviewed synthetic application adapters only with explicit user approval (`veritas DIRECTORY --adapter=RELATIVE.mjs --allow-exec`). No automatic discovery or MCP execution. A subprocess is not a sandbox. Never connect a production service, copy secrets, weaken contracts, or interpret synthetic tests as production assurance.

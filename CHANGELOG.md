@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0 — VERITAS development candidate
+
+- Explicit trusted asynchronous synthetic application adapters in fresh subprocesses; bounded calls, output and time; no automatic code execution or OS sandbox.
+- File-backed lifecycle demonstration with native Node Crypto: persisted canary inspection, synthetic tenant separation, restart, rotation continuity and backup restore after removing synthetic original state.
+- Positive and deliberately defective controls, fail-closed reports; no production assurance, new crypto format, or MCP execution tool.
+
 ## 0.22.0 — Contract development candidate
 
 - Normalize expected AES-GCM finalization rejection in the synthetic demo across legacy Node Crypto and OpenSSL 4.1 provider errors; unrelated errors still block.

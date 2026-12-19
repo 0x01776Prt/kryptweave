@@ -36,6 +36,16 @@ The Evolution release and its verification counts below remain pinned to v0.20.0
 
 The first command gives policy/coverage blockers, prioritized findings and next actions. The second actually probes the local MCP server and prints a project-scoped Claude Code registration command and generic stdio configuration. Nothing is installed into your assistant or edited automatically. Missing policy never counts as a pass. Read the [Agent Ready guide](docs/AGENT-READY.md) for exit codes, privacy and limitations. This development feature is not part of the downloadable Evolution release.
 
+## VERITAS — application behavior (v0.23 development candidate)
+
+```sh
+./kryptweave veritas-demo
+./kryptweave veritas-demo --defect=rotation # expected exit 2
+./kryptweave veritas /path/to/test-project --adapter=tests/adapter.mjs --allow-exec
+```
+
+The file-backed synthetic demonstration uses native Node Crypto, fresh processes, record artifact inspection and recovery in new temporary state. A reviewed, explicitly authorized adapter can connect existing test application functions without adopting the KryptWeave SDK. This executes trusted local code, **not an OS sandbox**. Never use production configuration, credentials or data. Read [VERITAS](docs/VERITAS.md) for the protocol, coverage, controls and limitations. Existing static `verify`, `protect` and MCP remain unchanged in scope.
+
 ## Contract / evidence before confidence (main, v0.22 development)
 
 A declaration is not evidence. A passing static scan is not a passing application test. The new contract schema explicitly separates these concepts. Run a built-in synthetic demonstration against **native Node Crypto**, not the KryptWeave encryption SDK:
@@ -46,7 +56,7 @@ A declaration is not evidence. A passing static scan is not a passing applicatio
 ./kryptweave contract /path/to/project --init # preview only
 ```
 
-Create a contract explicitly with `--init --apply`; read it with `contract /path/to/project`. The latter never returns a verification pass just because a contract exists. An opt-in synchronous adapter API runs synthetic round-trip, wrong-key, wrong-context and sampled tamper tests in the caller's process. Lifecycle requirements remain unverified until supported. The [Contract guide](docs/CONTRACT.md) explains how to use existing encryption code, the adapter boundary, evidence scope and limitations. MCP `contract_status` only reads the declaration. No target code is executed by it. This is development work, not part of Evolution v0.20.0; existing release metrics below remain pinned.
+Create a contract explicitly with `--init --apply`; read it with `contract /path/to/project`. The latter never returns a verification pass just because a contract exists. An opt-in synchronous adapter API runs synthetic round-trip, wrong-key, wrong-context and sampled tamper tests in the caller's process. Lifecycle requirements remain unverified in the synchronous CONTRACT API; use the explicit VERITAS runner for its supported synthetic lifecycle scenarios. The [Contract guide](docs/CONTRACT.md) explains how to use existing encryption code, the adapter boundary, evidence scope and limitations. MCP `contract_status` only reads the declaration. No target code is executed by it. This is development work, not part of Evolution v0.20.0; existing release metrics below remain pinned.
 
 ## 00 / Read the source. Not the hype.
 
